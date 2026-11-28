@@ -6,8 +6,8 @@ export const SITE = {
   url: 'https://mautilitysolutions.co.uk',
   email: 'admin@mautilitysolutions.co.uk',
   complaintsEmail: 'admin@mautilitysolutions.co.uk', // no separate complaints mailbox exists yet — same inbox
-  phone: '07312 176843',
-  phoneHref: 'tel:+447312176843',
+  phone: '07414 699195',
+  phoneHref: 'tel:+447414699195',
   tagline: 'Independent whole-of-market brokerage for energy, water, solar and trades.',
 };
 
