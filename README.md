@@ -111,7 +111,7 @@ src/
                     builds AVIF/WebP at several widths — keep originals large (1600px+)
   hooks/             React hooks (useTurnstile.ts)
   content/guides/    Guide articles (Markdown) — see "Publishing a guide" below
-  lib/guides.ts      Which guides are visible (drafts in dev only) — used by pages, nav, sitemap
+  lib/guides.ts      Which guides are visible (drafts in dev only) — used by pages, footer, sitemap
   lib/web3forms.ts   Shared Web3Forms submit helper + messages for both forms
 scripts/
   check-csp.mjs      Post-build check that every inline script is allowlisted in the CSP
@@ -131,7 +131,7 @@ public/
 
 Guides are Markdown files in `src/content/guides/`; the file name becomes the URL (`letter-of-authority.md` → `/guides/letter-of-authority/`). New guides start with `draft: true`: they appear in `npm run dev` (with a "Draft" badge) so you can review them, but are never included in a production build.
 
-To publish, set `draft: false` (and update `updated:`), commit and push. The guide then appears on `/guides/` and in the sitemap, and the "Guides" link is added to the navbar and footer automatically once at least one guide is published.
+To publish, set `draft: false` (and update `updated:`), commit and push. The guide then appears on `/guides/` and in the sitemap, and a "Guides" link is added to the footer's Pages list automatically once at least one guide is published (guides are deliberately not in the main navbar).
 
 Guides inform — they never quote. No prices, price ranges or savings figures.
 
