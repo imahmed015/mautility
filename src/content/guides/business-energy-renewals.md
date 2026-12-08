@@ -30,7 +30,7 @@ If you don't know your end date, it's on your contract paperwork, or your suppli
 
 ## What to have ready
 
-- **A recent bill for each supply.** For electricity it shows your **MPAN** (a long supply number, usually in a box beginning with an "S"); for gas, your **MPRN**.
+- **A recent bill for each supply.** For electricity it shows your [**MPAN**](/guides/mpan-mprn-numbers/) (a long supply number, usually in a box beginning with an "S"); for gas, your [**MPRN**](/guides/mpan-mprn-numbers/).
 - **Your contract end date**, if you know it.
 - **Roughly how much energy you use a year**, in kWh — usually shown on your bill or supplier account.
 - **Anything that's about to change**: moving premises, adding a site, or new equipment that uses a lot of power.
