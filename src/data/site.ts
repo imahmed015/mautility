@@ -8,7 +8,8 @@ export const SITE = {
   complaintsEmail: 'admin@mautilitysolutions.co.uk', // no separate complaints mailbox exists yet — same inbox
   phone: '07414 699195',
   phoneHref: 'tel:+447414699195',
-  tagline: 'Independent whole-of-market brokerage for energy, water, solar and trades.',
+  tagline:
+    'Independent whole-of-market UK business brokerage for energy, water, solar and trades — for SMEs, sole traders, landlords and multi-site businesses.',
 };
 
 // Statutory company details. UK law requires a limited company's website to show its

@@ -11,7 +11,7 @@ const contactHref = '/contact?service=Solar';
 const helpItems = [
   {
     title: 'Installation',
-    description: 'We connect you with vetted installers and help you compare proposals — panel specification, positioning, and workmanship warranties included.',
+    description: 'We connect you with vetted commercial installers and help you compare proposals — panel specification, positioning, and workmanship warranties included.',
   },
   {
     title: 'Financing',
@@ -19,7 +19,7 @@ const helpItems = [
   },
   {
     title: 'Battery storage',
-    description: 'Battery storage can significantly change your payback timeline. We help you understand whether it makes sense for your usage pattern.',
+    description: "Battery storage can significantly change your payback timeline. We help you understand whether it makes sense for your site's usage pattern.",
   },
   {
     title: 'ROI guidance',
@@ -30,7 +30,7 @@ const helpItems = [
 const whyItems: { title: string; description: string; icon: IconName }[] = [
   {
     title: 'Lower energy bills',
-    description: 'Generating your own electricity reduces how much you need to buy from the grid, especially as usage shifts toward daytime consumption.',
+    description: 'Generating your own electricity reduces how much you need to buy from the grid — especially for businesses whose usage peaks during daytime trading hours.',
     icon: 'pound',
   },
   {
@@ -39,31 +39,33 @@ const whyItems: { title: string; description: string; icon: IconName }[] = [
     icon: 'shield',
   },
   {
-    title: 'Increased property value',
-    description: 'A well-installed system with clear documentation can be an attractive feature for future buyers or tenants.',
-    icon: 'home',
+    title: 'More attractive premises',
+    description: 'A well-installed system with clear documentation can add appeal to commercial premises for future buyers or tenants.',
+    icon: 'building',
   },
   {
     title: 'Lower carbon footprint',
-    description: 'Reducing reliance on grid electricity generated from fossil fuels is one of the more tangible steps a home or business can take.',
+    description: 'Reducing reliance on grid electricity generated from fossil fuels is one of the more tangible steps a business can take.',
     icon: 'leaf',
   },
 ];
 ---
 
 <Layout
-  title="Solar Installation, Financing & Battery Storage"
-  description="Independent guidance on solar installation, financing options, battery storage and realistic ROI — for homeowners and businesses across the UK. Book a free consultation."
+  title="Commercial Solar Installation, Financing & Battery Storage"
+  description="Independent guidance on commercial solar installation, financing options, battery storage and realistic ROI — for UK businesses, landlords and commercial premises. Book a free consultation."
 >
+  <!-- TODO: this photo shows a house roof. Replace src/assets/images/solar-hero.jpg with a
+       licensed photo of a commercial installation (and update imageAlt to match). -->
   <PageHero
-    eyebrow="Solar"
-    title="Solar advice without the sales pressure"
+    eyebrow="Commercial solar"
+    title="Solar advice for your business, without the sales pressure"
     image={solarHero}
-    imageAlt="Solar panels installed on a UK residential rooftop"
+    imageAlt="Solar panels integrated into a pitched, tiled roof"
     ctaHref={contactHref}
   >
-    Installation, financing and battery storage — explained honestly, with realistic numbers, before you commit to
-    anything.
+    Commercial solar installation, financing and battery storage — explained honestly, with realistic numbers,
+    before your business commits to anything.
   </PageHero>
 
   <section class="section-padding">
@@ -110,9 +112,9 @@ const whyItems: { title: string; description: string; icon: IconName }[] = [
   <section class="section-padding">
     <div class="container-page">
       <div class="card mx-auto max-w-3xl text-center">
-        <h2 class="text-2xl font-extrabold text-navy">Not sure if solar is right for your property yet?</h2>
+        <h2 class="text-2xl font-extrabold text-navy">Not sure if solar is right for your premises yet?</h2>
         <p class="mt-3 text-sm leading-relaxed text-ink-light sm:text-base">
-          That's exactly what the first conversation is for. We'll ask about your roof, usage and budget before
+          That's exactly what the first conversation is for. We'll ask about your roof space, energy usage and budget before
           pointing you anywhere — no pressure, no obligation.
         </p>
         <div class="mt-6">

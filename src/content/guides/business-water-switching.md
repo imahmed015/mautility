@@ -13,8 +13,6 @@ draft: true
 - **Wales:** most businesses **can't** switch. Only sites that use more than 50 million litres a year can choose a different retailer.
 - **Northern Ireland:** there's no competitive water retail market.
 
-Households can't switch water supplier anywhere in the UK.
-
 Strictly, which rules apply depends on whether your water company operates mainly in England or mainly in Wales — so a few areas near the border follow the other country's rules. If you're not sure, we can check for you.
 
 ## What switching changes — and what it doesn't
@@ -39,4 +37,4 @@ So switching can change your price, your billing and the service you get. It doe
 
 We compare retailers for your site or sites, look over your bills for obvious issues, and handle the switch for you. If your business is in Wales and below the threshold, we'll tell you straight away that switching isn't an option — and whether anything else can be done.
 
-[Book a free consultation](/contact/?type=business&service=Water).
+[Book a free consultation](/contact/?service=Water).

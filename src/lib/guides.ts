@@ -8,8 +8,7 @@ export async function getGuides() {
   return guides.sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
 }
 
+// The site serves businesses only, so every guide is for businesses.
 export const AUDIENCE_LABELS = {
-  home: 'For homes',
   business: 'For businesses',
-  both: 'For homes & businesses',
 } as const;

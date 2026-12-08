@@ -7,45 +7,30 @@ import Icon, { type IconName } from '../components/Icon.astro';
 import { Picture } from 'astro:assets';
 import homeHero from '../assets/images/home-hero.jpg';
 
-// "For your home / For your business" chooser under the hero, so visitors see only the
-// services that apply to them (households can't switch water) and the right next step.
-// Businesses go straight to Microsoft Bookings (as on /contact), with the form as a
-// fallback; ?type= pre-selects home/business on the contact form.
+// "Who we help" section under the hero: the business types we work with (we serve
+// businesses only). Its CTA goes straight to Microsoft Bookings (as on /contact), with the
+// enquiry form as a fallback.
 const bookingsUrl = import.meta.env.PUBLIC_BOOKINGS_URL;
-type AudienceLink = { label: string; href: string; external?: boolean };
-const audiences: {
-  title: string;
-  intro: string;
-  items: { label: string; href: string; icon: IconName }[];
-  note?: string;
-  primary: AudienceLink;
-  secondary?: AudienceLink;
-}[] = [
+const audiences: { title: string; description: string; icon: IconName }[] = [
   {
-    title: 'For your home',
-    intro: 'Homeowners and tenants',
-    items: [
-      { label: 'Electricity & gas', href: '/utilities', icon: 'bolt' },
-      { label: 'Solar & battery storage', href: '/solar', icon: 'sun' },
-      { label: 'Trades for repairs & renovations', href: '/fixtures', icon: 'wrench' },
-    ],
-    note: "UK law doesn't let households switch water supplier, so our water service is for businesses only.",
-    primary: { label: 'Book a Free Consultation', href: '/contact?type=home' },
+    title: 'Sole traders',
+    description: 'Shops, studios, workshops and trades — we do the comparing and the paperwork so you can get on with the work.',
+    icon: 'badge-check',
   },
   {
-    title: 'For your business',
-    intro: 'Sole traders, SMEs and multi-site businesses',
-    items: [
-      { label: 'Electricity & gas', href: '/utilities', icon: 'bolt' },
-      { label: 'Business water', href: '/utilities', icon: 'water' },
-      { label: 'Solar', href: '/solar', icon: 'sun' },
-      { label: 'Fit-outs, repairs & compliance work', href: '/fixtures', icon: 'wrench' },
-      { label: 'Multi-site management', href: '/utilities', icon: 'building' },
-    ],
-    primary: bookingsUrl
-      ? { label: 'Book a Free Consultation', href: bookingsUrl, external: true }
-      : { label: 'Book a Free Consultation', href: '/contact?type=business' },
-    secondary: bookingsUrl ? { label: 'or send us an enquiry', href: '/contact?type=business' } : undefined,
+    title: 'SMEs',
+    description: 'Offices, retail, hospitality and more — energy, water, solar and trades for premises of every size.',
+    icon: 'bolt',
+  },
+  {
+    title: 'Landlords & property businesses',
+    description: 'Utilities for the properties you own or manage, plus vetted trades for refurbishments and repairs.',
+    icon: 'document',
+  },
+  {
+    title: 'Multi-site businesses',
+    description: 'One point of contact across every site, with renewal dates tracked centrally so nothing slips through.',
+    icon: 'building',
   },
 ];
 
@@ -59,7 +44,7 @@ const services: { name: string; href: string; description: string; icon: IconNam
   {
     name: 'Utilities',
     href: '/utilities',
-    description: 'Electricity, gas and business water — whole-of-market comparisons with ongoing contract management.',
+    description: 'Business electricity, gas and water — whole-of-market comparisons with ongoing contract management.',
     icon: 'bolt',
   },
   {
@@ -125,9 +110,9 @@ const faqs = [
       'None at all. We will lay out your options honestly, including where staying put is the right call. You only proceed if it makes sense for you.',
   },
   {
-    question: 'Do you work with homeowners and businesses?',
+    question: 'Who do you work with?',
     answer:
-      'Yes. We support homeowners on energy and solar, and businesses/SMEs on energy, business water, solar and fixtures/trades sourcing. Note that UK households cannot switch water suppliers by law — our water service is for business customers only, and in Wales only the largest sites (over 50 million litres a year) can switch.',
+      "Businesses only — sole traders, SMEs, landlords and property businesses, and multi-site businesses. We help with business electricity, gas and water, commercial solar, and fixtures/trades sourcing. For water, businesses in England and Scotland can choose their retailer; in Wales only the largest sites (over 50 million litres a year) can switch.",
   },
   {
     question: 'How do you get paid?',
@@ -169,8 +154,8 @@ const structuredData = {
 ---
 
 <Layout
-  title="Independent UK Energy, Water, Solar & Trades Brokerage"
-  description="MA Utility Solutions is an independent, whole-of-market UK brokerage helping homeowners and businesses secure better deals on energy, water, solar and trusted trades. Book a free consultation."
+  title="Independent UK Business Energy, Water, Solar & Trades Brokerage"
+  description="MA Utility Solutions is an independent, whole-of-market UK brokerage helping businesses — SMEs, sole traders, landlords and multi-site businesses — secure better deals on energy, water, solar and trusted trades. Book a free consultation."
 >
   <!-- JSON-LD is a data block, not executable script, so the CSP's script-src doesn't apply. -->
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -200,13 +185,13 @@ const structuredData = {
     </div>
     <div class="container-page relative grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:items-center lg:py-28">
       <div>
-        <span class="eyebrow-inverse">Independent &amp; whole-of-market</span>
+        <span class="eyebrow-inverse">For UK businesses &middot; Independent &amp; whole-of-market</span>
         <h1 class="mt-5 text-4xl font-extrabold leading-tight text-white sm:text-5xl">
-          Smarter deals on energy, water, solar and trades — without the sales pitch.
+          Smarter business deals on energy, water, solar and trades — without the sales pitch.
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-          We compare the whole market on your behalf and manage the switch end-to-end. No instant quotes, no
-          auto-renewal traps — just a proper conversation and a plan that works for you.
+          We compare the whole market on your business's behalf and manage the switch end-to-end. No instant quotes,
+          no auto-renewal traps — just a proper conversation and a plan that works for your business.
         </p>
         <div class="mt-9 flex flex-wrap gap-4">
           <a href="/contact" class="btn-primary px-8 py-3.5 text-base">Book a Free Consultation</a>
@@ -237,48 +222,44 @@ const structuredData = {
     </div>
   </section>
 
-  <!-- Who we help: home vs business -->
+  <!-- Who we help: the business types we work with -->
   <section class="pt-14 sm:pt-20 lg:pt-24">
     <div class="container-page">
       <div class="mx-auto max-w-2xl text-center">
         <span class="eyebrow">Who we help</span>
-        <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">Start with who it's for</h2>
+        <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">Built for UK businesses</h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-light">
+          From one-person operations to portfolios of sites — if you run a business, we can help you get its
+          utilities and trades sorted properly.
+        </p>
       </div>
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           audiences.map((audience) => (
             <div class="card flex flex-col">
-              <h3 class="text-2xl font-extrabold text-navy">{audience.title}</h3>
-              <p class="mt-1 text-sm text-ink-light">{audience.intro}</p>
-              <ul class="mt-6 space-y-3">
-                {audience.items.map((item) => (
-                  <li>
-                    <a href={item.href} class="group flex items-center gap-3 text-sm font-semibold text-navy hover:text-amber-ink">
-                      <span class="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-amber/15 text-amber-dark">
-                        <Icon name={item.icon} class="h-5 w-5" />
-                      </span>
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {audience.note && <p class="mt-5 text-xs leading-relaxed text-ink-light">{audience.note}</p>}
-              <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-8">
-                <a
-                  href={audience.primary.href}
-                  class="btn-primary"
-                  {...(audience.primary.external && { target: '_blank', rel: 'noopener noreferrer' })}
-                >
-                  {audience.primary.label}
-                </a>
-                {audience.secondary && (
-                  <a href={audience.secondary.href} class="text-sm font-semibold text-navy underline hover:text-amber-ink">
-                    {audience.secondary.label}
-                  </a>
-                )}
-              </div>
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-amber/15 text-amber-dark">
+                <Icon name={audience.icon} class="h-6 w-6" />
+              </span>
+              <h3 class="mt-5 text-lg font-bold text-navy">{audience.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-light">{audience.description}</p>
             </div>
           ))
+        }
+      </div>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        {
+          bookingsUrl ? (
+            <>
+              <a href={bookingsUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Book a Free Consultation
+              </a>
+              <a href="/contact" class="text-sm font-semibold text-navy underline hover:text-amber-ink">
+                or send us an enquiry
+              </a>
+            </>
+          ) : (
+            <a href="/contact" class="btn-primary">Book a Free Consultation</a>
+          )
         }
       </div>
     </div>

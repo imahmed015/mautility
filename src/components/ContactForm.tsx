@@ -10,10 +10,10 @@ import {
   submitToWeb3Forms,
 } from '../lib/web3forms';
 
-type CustomerType = '' | 'home' | 'business';
-
+// Business-only enquiry form: every enquiry is from a business (sole traders, SMEs,
+// landlords/property businesses and multi-site businesses), so there's no customer-type
+// field and business name is required.
 type FormState = {
-  customerType: CustomerType;
   businessName: string;
   fullName: string;
   email: string;
@@ -33,17 +33,12 @@ const CONCERN_OPTIONS = [
   'Reducing costs',
   'Contract ending soon',
   'Switching supplier',
-  'New home setup',
+  'New business premises / moving premises',
   'Not sure yet',
   'Other',
 ];
 
 const CALL_TIME_OPTIONS = ['Morning', 'Afternoon', 'Evening', 'Anytime'];
-
-const CUSTOMER_TYPES: { value: Exclude<CustomerType, ''>; label: string }[] = [
-  { value: 'home', label: 'My home' },
-  { value: 'business', label: 'A business' },
-];
 
 // Services with a supplier contract — the supplier/contract-end fields and the "have a
 // bill ready" tip only apply to these (not to solar or fixtures enquiries).
@@ -57,7 +52,6 @@ const UK_POSTCODE_REGEX =
   /^(?:([Gg][Ii][Rr] ?0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9][A-Za-z]?))))\s?[0-9][A-Za-z]{2}))$/i;
 
 const INITIAL_STATE: FormState = {
-  customerType: '',
   businessName: '',
   fullName: '',
   email: '',
@@ -76,7 +70,7 @@ const hasContractService = (services: string[]) => services.some((s) => CONTRACT
 // On-screen order of validated fields (they match each input's `name`), used to move
 // focus to the first one with an error after a failed submit.
 const FIELD_ORDER: (keyof FormState)[] = [
-  'customerType',
+  'businessName',
   'fullName',
   'email',
   'phone',
@@ -89,8 +83,10 @@ const FIELD_ORDER: (keyof FormState)[] = [
 function validate(values: FormState): FormErrors {
   const errors: FormErrors = {};
 
-  if (!values.customerType) {
-    errors.customerType = 'Please tell us whether this is for your home or a business.';
+  if (!values.businessName.trim()) {
+    errors.businessName = 'Please enter your business name.';
+  } else if (values.businessName.trim().length < 2) {
+    errors.businessName = 'Please enter a valid business name.';
   }
 
   if (!values.fullName.trim()) {
@@ -115,7 +111,7 @@ function validate(values: FormState): FormErrors {
   }
 
   if (!values.postcode.trim()) {
-    errors.postcode = 'Please enter your postcode.';
+    errors.postcode = 'Please enter your business postcode.';
   } else if (!UK_POSTCODE_REGEX.test(values.postcode.trim())) {
     errors.postcode = 'Please enter a valid UK postcode.';
   }
@@ -141,7 +137,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [serverMessage, setServerMessage] = useState('');
   // What was just sent — the form resets on success, so the success message reads from this.
-  const [submitted, setSubmitted] = useState<Pick<FormState, 'customerType' | 'services'> | null>(null);
+  const [submitted, setSubmitted] = useState<Pick<FormState, 'services'> | null>(null);
   const idPrefix = useId();
   const bookingsUrl = import.meta.env.PUBLIC_BOOKINGS_URL;
   const formRef = useRef<HTMLFormElement>(null);
@@ -166,23 +162,16 @@ export default function ContactForm() {
   );
 
   // Pre-fill from the link that brought the visitor here: ?service=Solar (or a comma list,
-  // from a service page's CTA) pre-ticks services, and ?type=home|business (from the
-  // homepage's "For your home / business" cards) pre-selects the customer type. Runs after
-  // hydration (not in initial state) so the server-rendered HTML and React's first render
-  // match. Unknown values are ignored.
+  // from a service page's CTA) pre-ticks services. Runs after hydration (not in initial
+  // state) so the server-rendered HTML and React's first render match. Unknown values are
+  // ignored, including the retired ?type=home|business parameter from older links.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get('service');
     const wanted = requested ? requested.split(',').map((s) => s.trim().toLowerCase()) : [];
     const services = SERVICE_OPTIONS.filter((option) => wanted.includes(option.toLowerCase()));
-    const type = params.get('type');
-    const customerType = type === 'home' || type === 'business' ? type : undefined;
-    if (services.length || customerType) {
-      setValues((prev) => ({
-        ...prev,
-        ...(services.length && { services }),
-        ...(customerType && { customerType }),
-      }));
+    if (services.length) {
+      setValues((prev) => ({ ...prev, services }));
     }
   }, []);
 
@@ -230,16 +219,14 @@ export default function ContactForm() {
     setStatus('sending');
     setServerMessage('');
 
-    const isBusiness = values.customerType === 'business';
     const result = await submitToWeb3Forms({
-      subject: `New ${isBusiness ? 'business' : 'home'} enquiry — MA Utility Solutions website`,
+      subject: 'New business enquiry — MA Utility Solutions website',
       from_name: values.fullName,
-      customer_type: isBusiness ? 'Business' : 'Home',
-      ...(isBusiness && { business_name: values.businessName.trim() || '(not provided)' }),
+      business_name: values.businessName.trim(),
       full_name: values.fullName,
       email: values.email,
       phone: values.phone,
-      postcode: values.postcode,
+      business_postcode: values.postcode,
       services_interested_in: values.services.join(', '),
       ...(hasContractService(values.services) && {
         current_supplier: values.currentSupplier.trim() || '(not provided)',
@@ -254,7 +241,7 @@ export default function ContactForm() {
     resetTurnstile();
 
     if (result.ok) {
-      setSubmitted({ customerType: values.customerType, services: values.services });
+      setSubmitted({ services: values.services });
       setStatus('success');
       setValues(INITIAL_STATE);
       setErrors({});
@@ -280,7 +267,7 @@ export default function ContactForm() {
       action={WEB3FORMS_ENDPOINT}
     >
       <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-      <input type="hidden" name="subject" value="New enquiry — MA Utility Solutions website" />
+      <input type="hidden" name="subject" value="New business enquiry — MA Utility Solutions website" />
 
       {/* Honeypot field — hidden from real users, left blank by them; bots tend to fill every field. */}
       <div className="hidden" aria-hidden="true">
@@ -293,59 +280,27 @@ export default function ContactForm() {
           auto-scan, to avoid a DOM-mutation-vs-hydration race that breaks React. */}
       {import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && <div ref={turnstileRef} />}
 
-      <fieldset aria-describedby={errors.customerType ? fieldId('customerType-error') : undefined}>
-        <legend className="field-label">
-          Is this for your home or a business? <span className="text-amber-ink">*</span>
-        </legend>
-        <div className="flex flex-wrap gap-3">
-          {CUSTOMER_TYPES.map(({ value, label }) => {
-            const radioId = fieldId(`type-${value}`);
-            const checked = values.customerType === value;
-            return (
-              <label
-                key={value}
-                htmlFor={radioId}
-                className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
-                  checked ? 'border-amber bg-amber/15 text-navy' : 'border-slate-300 text-ink-light hover:border-amber/60'
-                }`}
-              >
-                <input
-                  id={radioId}
-                  type="radio"
-                  name="customerType"
-                  value={value}
-                  checked={checked}
-                  onChange={() => setField('customerType', value)}
-                  className="h-4 w-4 border-slate-400 text-amber-dark focus:ring-amber"
-                />
-                {label}
-              </label>
-            );
-          })}
-        </div>
-        {errors.customerType && (
-          <p id={fieldId('customerType-error')} className="field-error">
-            {errors.customerType}
+      <div>
+        <label htmlFor={fieldId('businessName')} className="field-label">
+          Business name <span className="text-amber-ink">*</span>
+        </label>
+        <input
+          id={fieldId('businessName')}
+          name="businessName"
+          type="text"
+          autoComplete="organization"
+          value={values.businessName}
+          onChange={(e) => setField('businessName', e.target.value)}
+          className={`field-input ${errors.businessName ? 'field-input-error' : ''}`}
+          aria-invalid={!!errors.businessName}
+          aria-describedby={errors.businessName ? fieldId('businessName-error') : undefined}
+        />
+        {errors.businessName && (
+          <p id={fieldId('businessName-error')} className="field-error">
+            {errors.businessName}
           </p>
         )}
-      </fieldset>
-
-      {values.customerType === 'business' && (
-        <div>
-          <label htmlFor={fieldId('businessName')} className="field-label">
-            Business name <span className="font-normal text-ink-light">(optional)</span>
-          </label>
-          <input
-            id={fieldId('businessName')}
-            name="businessName"
-            type="text"
-            autoComplete="organization"
-            value={values.businessName}
-            onChange={(e) => setField('businessName', e.target.value)}
-            className="field-input"
-          />
-        </div>
-      )}
+      </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
@@ -417,7 +372,7 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor={fieldId('postcode')} className="field-label">
-            Postcode <span className="text-amber-ink">*</span>
+            Business postcode <span className="text-amber-ink">*</span>
           </label>
           <input
             id={fieldId('postcode')}
@@ -472,12 +427,6 @@ export default function ContactForm() {
         {errors.services && (
           <p id={fieldId('services-error')} className="field-error">
             {errors.services}
-          </p>
-        )}
-        {values.customerType === 'home' && values.services.includes('Water') && (
-          <p className="mt-3 rounded-lg bg-amber/10 px-4 py-3 text-sm leading-relaxed text-navy ring-1 ring-amber/30">
-            Just so you know: UK law doesn't allow households to switch water supplier, so our water service is
-            for businesses only. We can still help with your other services.
           </p>
         )}
       </fieldset>
@@ -613,7 +562,7 @@ export default function ContactForm() {
                 numbers (MPAN/MPRN) — and your contract end date if you know it.
               </p>
             )}
-            {submitted?.customerType === 'business' && bookingsUrl && (
+            {bookingsUrl && (
               <p>
                 Prefer to pick a time now?{' '}
                 <a href={bookingsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
