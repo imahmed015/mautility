@@ -44,4 +44,4 @@ If you're a small business — a "microbusiness" under Ofgem's rules, which broa
 
 With your permission (a Letter of Authority — see [what an LOA lets us do](/guides/letter-of-authority/)), we get your contract details directly from your supplier, compare the whole market, and keep track of your renewal date so it doesn't catch you out again.
 
-We don't quote prices before we've seen your details, and there's no obligation to switch. [Book a free consultation](/contact/?type=business&service=Electricity,Gas).
+We don't quote prices before we've seen your details, and there's no obligation to switch. [Book a free consultation](/contact/?service=Electricity,Gas).

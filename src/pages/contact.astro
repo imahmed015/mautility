@@ -9,7 +9,7 @@ const bookingsUrl = import.meta.env.PUBLIC_BOOKINGS_URL || '#';
 
 <Layout
   title="Contact Us"
-  description="Get in touch with MA Utility Solutions. Home and private customers can send an enquiry; business and SME customers can book a free consultation directly."
+  description="Get in touch with MA Utility Solutions. Book a free consultation for your business, or send us an enquiry if you'd rather write first. We work with SMEs, sole traders, landlords and multi-site businesses."
 >
   <script slot="head" is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <section class="bg-navy">
@@ -17,6 +17,7 @@ const bookingsUrl = import.meta.env.PUBLIC_BOOKINGS_URL || '#';
       <span class="eyebrow-inverse">Contact</span>
       <h1 class="mx-auto mt-5 max-w-2xl text-4xl font-extrabold text-white sm:text-5xl">Let's have a conversation</h1>
       <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
+        We work with businesses — sole traders, SMEs, landlords and property businesses, and multi-site businesses.
         We don't do instant online quotes — pricing depends on your actual contract, usage and circumstances. Every
         engagement starts with a short conversation and, where needed, a Letter of Authority (LOA) so we can get you
         genuine, accurate options from across the whole market.
@@ -26,25 +27,13 @@ const bookingsUrl = import.meta.env.PUBLIC_BOOKINGS_URL || '#';
 
   <section class="section-padding">
     <div class="container-page grid gap-8 lg:grid-cols-2 lg:items-start">
-      <!-- Home / Private customers -->
-      <div class="card">
-        <span class="eyebrow">Home &amp; private customers</span>
-        <h2 class="mt-4 text-2xl font-extrabold text-navy">Send us an enquiry</h2>
-        <p class="mt-2 text-sm leading-relaxed text-ink-light">
-          Fill in the form below and we'll get back to you to arrange your free, no-obligation consultation.
-        </p>
-        <div class="mt-6">
-          <ContactForm client:load />
-        </div>
-      </div>
-
-      <!-- Business / SME customers -->
+      <!-- Main action: book straight into Microsoft Bookings -->
       <div class="card flex flex-col">
-        <span class="eyebrow">Business &amp; SME customers</span>
+        <span class="eyebrow">Recommended</span>
         <h2 class="mt-4 text-2xl font-extrabold text-navy">Book a free consultation</h2>
         <p class="mt-2 text-sm leading-relaxed text-ink-light">
-          For businesses, the fastest route is to book directly into our calendar. We'll use the call to understand
-          your sites, contracts and priorities before recommending anything.
+          The fastest route is to book directly into our calendar. We'll use the call to understand your business,
+          sites, contracts and priorities before recommending anything.
         </p>
         <ul class="mt-6 space-y-3 text-sm text-ink-light">
           <li class="flex items-start gap-2.5">
@@ -71,6 +60,19 @@ const bookingsUrl = import.meta.env.PUBLIC_BOOKINGS_URL || '#';
             Prefer email? Reach us at
             <a href={`mailto:${SITE.email}`} class="font-semibold text-amber-ink hover:underline">{SITE.email}</a>.
           </p>
+        </div>
+      </div>
+
+      <!-- Second option: enquiry form for businesses that prefer to write first -->
+      <div class="card">
+        <span class="eyebrow">Prefer to write first?</span>
+        <h2 class="mt-4 text-2xl font-extrabold text-navy">Send us an enquiry</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-light">
+          Tell us a little about your business and we'll get back to you to arrange your free, no-obligation
+          consultation.
+        </p>
+        <div class="mt-6">
+          <ContactForm client:load />
         </div>
       </div>
     </div>

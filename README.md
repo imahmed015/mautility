@@ -32,7 +32,7 @@ cp .env.example .env
 | Variable | Where to get it | Notes |
 |---|---|---|
 | `PUBLIC_WEB3FORMS_ACCESS_KEY` | https://web3forms.com — free, no backend needed. Sign up, verify your destination inbox, copy the access key. | Powers both the Contact and Feedback forms. |
-| `PUBLIC_BOOKINGS_URL` | Microsoft Bookings → your booking page → **Share** → copy the public booking link. | Used by the Business/SME "Book a Free Consultation" button on `/contact`. |
+| `PUBLIC_BOOKINGS_URL` | Microsoft Bookings → your booking page → **Share** → copy the public booking link. | Used by the "Book a Free Consultation" buttons on `/contact` and the homepage's "Who we help" section, and the link in the contact form's success message. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare dashboard → **Turnstile** → your widget → **Site key**. | Spam protection on both forms. The matching **secret** key goes in the Web3Forms dashboard (which verifies tokens server-side), never in this repo. If unset, the widget simply isn't rendered. |
 
 All variables are prefixed `PUBLIC_` because Astro only exposes `PUBLIC_`-prefixed env vars to client-side code (the React islands run in the browser). None is a secret that needs hiding server-side — the Web3Forms access key is designed to be used client-side and is domain-restrictable from the Web3Forms dashboard, and a Turnstile site key is public by design. They're baked in at **build** time, so changing one in Cloudflare needs a redeploy to take effect.
@@ -146,4 +146,5 @@ Colours, font and spacing scale live in [`tailwind.config.mjs`](tailwind.config.
 - No page uses "Get a Free Quote" (or any "quote") language, reflecting the LOA-first business model. Page CTAs say **"Book a Free Consultation"**; the navbar uses the shorter **"Get in Touch"** and the 404 page **"Contact us"**.
 - No testimonials/reviews are fabricated anywhere. The only path to a testimonial is a visitor explicitly ticking the opt-in box on `/feedback`.
 - The founder is never named — all copy uses "our founder" or first person.
-- `/utilities` explicitly states UK households cannot switch water suppliers.
+- The site serves businesses only (SMEs, sole traders, landlords/property businesses, multi-site businesses) — no household/residential services, and the contact form has no customer-type field.
+- `/utilities` states where businesses can switch water retailer (England and Scotland; in Wales only sites over 50 million litres a year; no competitive market in Northern Ireland).
