@@ -2,8 +2,8 @@
 title: 'Can your business switch water supplier?'
 description: 'Who can switch water retailer in England, Scotland and Wales, what switching does and doesn’t change, and what to check before you do.'
 audience: business
-updated: 2026-09-25
-draft: true
+updated: 2026-12-08
+draft: false
 ---
 
 ## It depends where your business is

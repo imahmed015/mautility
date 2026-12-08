@@ -1,13 +1,10 @@
 ---
 import { PRIMARY_NAV, type NavItem, type NavLink } from '../data/site';
-import { getGuides } from '../lib/guides';
 import Icon from './Icon.astro';
 
-// "Guides" joins the nav automatically once at least one guide is published (drafts only
-// count in `npm run dev`), so there's never a nav link to an empty section.
-const navItems: NavItem[] = (await getGuides()).length
-  ? [...PRIMARY_NAV, { label: 'Guides', href: '/guides/' }]
-  : PRIMARY_NAV;
+// Guides are deliberately not in the main nav — they're linked from the footer's Pages
+// list instead (see Footer.astro).
+const navItems: NavItem[] = PRIMARY_NAV;
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 

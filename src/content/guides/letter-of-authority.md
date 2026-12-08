@@ -2,8 +2,8 @@
 title: 'What is a Letter of Authority, and what does it let us do?'
 description: 'A plain-English guide to the Letter of Authority (LOA) we ask for before comparing prices: what it allows, what it doesn’t, and how to withdraw it.'
 audience: business
-updated: 2026-09-25
-draft: true
+updated: 2026-12-08
+draft: false
 ---
 
 ## What an LOA is
@@ -24,7 +24,7 @@ A Letter of Authority (LOA) is a short document you sign that lets us act on you
 
 ## What's on it
 
-Usually: your name (and business name, if it's for a business), the address of each supply, the meter or supply numbers (MPAN for electricity, MPRN for gas), who it authorises — us — what it covers, and how long it lasts.
+Usually: your name and business name, the address of each supply, the meter or supply numbers (MPAN for electricity, MPRN for gas), who it authorises — us — what it covers, and how long it lasts.
 
 Read it before you sign. If anything is unclear, ask us.
 

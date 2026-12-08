@@ -2,8 +2,8 @@
 title: 'Business energy renewal: when to start, and how to avoid out-of-contract rates'
 description: "Why a business energy contract ending can quietly cost you money, when to start looking at your renewal, and what to have ready."
 audience: business
-updated: 2026-09-25
-draft: true
+updated: 2026-12-08
+draft: false
 ---
 
 ## How business energy contracts work
@@ -16,7 +16,7 @@ That fixed term is the part that protects you. What happens when it ends is wher
 
 If you haven't agreed a new contract by the time your current one ends, your supplier will usually do one of two things:
 
-- **Roll you onto a new contract automatically.** Many contracts renew on the supplier's terms unless you give notice within a set window, and the new rates are rarely the most competitive you could have had.
+- **Roll you onto a new contract automatically.** Some contracts renew on the supplier's terms unless you give notice within a set window, and the new rates are rarely the most competitive you could have had.
 - **Move you onto out-of-contract rates.** These are typically much higher than fixed contract rates and can change at short notice.
 
 If you move into premises and start using energy without agreeing a contract, you'll be on **deemed rates**, which are usually expensive too.
@@ -36,9 +36,11 @@ If you don't know your end date, it's on your contract paperwork, or your suppli
 - **Roughly how much energy you use a year**, in kWh — usually shown on your bill or supplier account.
 - **Anything that's about to change**: moving premises, adding a site, or new equipment that uses a lot of power.
 
-## Small businesses have extra protections
+## Know what you're agreeing to
 
-If you're a small business — a "microbusiness" under Ofgem's rules, which broadly means fewer than 10 employees or relatively low energy use — suppliers have to follow extra rules around renewals, and must show you how much any broker is being paid. If anything about your renewal looks unclear, ask before you agree to it.
+Since 1 October 2024, suppliers must show every business customer, whatever its size, how much any broker is being paid, in the contract's principal terms. If you're a "microbusiness" (fewer than 10 employees and annual turnover of €2 million or less, or electricity use of up to 100,000 kWh a year, or gas use of up to 293,000 kWh a year), suppliers must also follow extra rules on how they treat you.
+
+There's no cooling-off period once you've agreed a business energy contract, even if you agreed it over the phone. Read the principal terms before you say yes, and ask us if anything is unclear.
 
 ## How we can help
 
