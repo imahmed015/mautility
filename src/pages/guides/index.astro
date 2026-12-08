@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
-import { getGuides, AUDIENCE_LABELS } from '../../lib/guides';
+import { getGuides } from '../../lib/guides';
 
 const guides = await getGuides();
 ---
@@ -31,15 +31,15 @@ const guides = await getGuides();
           <div class="grid gap-6 md:grid-cols-2">
             {guides.map((guide) => (
               <a href={`/guides/${guide.id}/`} class="card group flex flex-col transition hover:shadow-card-hover">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="chip text-xs">{AUDIENCE_LABELS[guide.data.audience]}</span>
-                  {guide.data.draft && (
+                {/* Draft badge (dev only) sits above the title; without it the title starts the card. */}
+                {guide.data.draft && (
+                  <div class="mb-4">
                     <span class="rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase text-red-700 ring-1 ring-red-200">
                       Draft
                     </span>
-                  )}
-                </div>
-                <h2 class="mt-4 text-xl font-bold text-navy">{guide.data.title}</h2>
+                  </div>
+                )}
+                <h2 class="text-xl font-bold text-navy">{guide.data.title}</h2>
                 <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-light">{guide.data.description}</p>
                 <span class="mt-5 text-sm font-bold text-amber-ink">Read the guide →</span>
               </a>

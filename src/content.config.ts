@@ -14,7 +14,6 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    audience: z.enum(['business']),
     updated: z.coerce.date(),
     draft: z.boolean().default(true),
   }),
