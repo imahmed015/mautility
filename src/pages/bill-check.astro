@@ -2,14 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import BillXray from '../components/BillXray';
 
-// Bill X-ray prototype. Kept out of the navigation and search results (noindex, and listed in
-// NOINDEX_PATHS in sitemap.xml.ts) until it's been tried on real bills. Link to it directly.
+// Bill X-ray (beta). Linked from the Services menu, the homepage and the Utilities page
+// (components/BillCheckPromo.astro), and indexed by search engines.
 ---
 
 <Layout
   title="Bill X-ray: check your business energy bill"
   description="Drop in your business energy bill and see what's on it, explained line by line. It's read in your browser, so your bill never leaves your device."
-  noindex
 >
   <section class="bg-navy">
     <div class="container-page py-14 text-center sm:py-16">

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import CTABanner from '../components/CTABanner.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import RenewalHelper from '../components/RenewalHelper.astro';
+import BillCheckPromo from '../components/BillCheckPromo.astro';
 import { Picture } from 'astro:assets';
 import PageHero from '../components/PageHero.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
@@ -116,7 +117,8 @@ const brokerReasons: { title: string; description: string; icon: IconName }[] = 
   </section>
 
   <section class="pb-14 sm:pb-20 lg:pb-24">
-    <div class="container-page">
+    <div class="container-page space-y-6">
+      <BillCheckPromo heading="Already have a bill? See what it’s really telling you." />
       <RenewalHelper />
     </div>
   </section>

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CTABanner from '../components/CTABanner.astro';
+import BillCheckPromo from '../components/BillCheckPromo.astro';
 import FAQ from '../components/FAQ.astro';
 import { SITE, COMPANY, STATS } from '../data/site';
 import Icon, { type IconName } from '../components/Icon.astro';
@@ -284,6 +285,9 @@ const structuredData = {
             </a>
           ))
         }
+      </div>
+      <div class="mt-8">
+        <BillCheckPromo />
       </div>
     </div>
   </section>
