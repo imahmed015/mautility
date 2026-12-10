@@ -1,8 +1,9 @@
 // Hands a Bill X-ray result to the contact form, so a visitor who wants help doesn't have
 // to retype what the check found.
 //
-// Only when the visitor clicks "Send us these notes": a short plain-text summary (finding
-// titles, never meter numbers or the bill itself) goes into sessionStorage, which stays in
+// Only when the visitor clicks "Send us these notes": a short plain-text summary (usage,
+// rates, contract position and tax flags read off the bill; never meter numbers or the bill
+// itself) goes into sessionStorage, which stays in
 // this browser tab. The contact form reads it once, deletes it, and puts it in the editable
 // message box. Nothing reaches us unless the visitor sends the form. Not in the URL, so it
 // never lands in server or analytics logs.
@@ -35,16 +36,55 @@ export function handoffFrom(report: BillReport): Handoff {
       ? 'Reducing costs'
       : undefined;
 
-  const lines = worth.length
-    ? [`I checked my ${fuel}bill with Bill X-ray and it flagged:`, ...worth.map((f) => `- ${f.title}`)]
-    : [`I checked my ${fuel}bill with Bill X-ray and nothing was flagged, but I'd like a comparison.`];
-
   return {
     services,
     concern,
     contractEnd: facts.contractEnd?.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
-    message: lines.join('\n'),
+    message: messageFrom(report, fuel),
   };
+}
+
+const n = (v: number) => v.toLocaleString('en-GB', { maximumFractionDigits: 0 });
+const p = (v: number) => `${v.toLocaleString('en-GB', { maximumFractionDigits: 3 })}p`;
+
+/**
+ * The enquiry message: what we need to compare prices (usage, current rates, contract
+ * position) first, then only the flags worth raising with a supplier. Estimated readings and
+ * other housekeeping notes stay on the bill check page; they don't help us quote.
+ */
+function messageFrom(report: BillReport, fuel: string): string {
+  const { facts, findings } = report;
+  const out = [`I checked my ${fuel}bill with Bill X-ray. From the bill:`];
+
+  // Annual usage: the bill's own figure if it prints one, otherwise scaled up from this bill
+  // (rounded, and labelled as rough, because usage varies by season).
+  if (facts.annualKwh) {
+    out.push(`- Annual usage: ${n(facts.annualKwh)} kWh (figure on the bill)`);
+  } else if (facts.kwhPerDay !== undefined && facts.kwh !== undefined && facts.periodDays) {
+    const yearly = Math.round((facts.kwhPerDay * 365) / 100) * 100;
+    out.push(`- Annual usage: roughly ${n(yearly)} kWh, scaled up from ${n(facts.kwh)} kWh over ${facts.periodDays} days`);
+  }
+
+  if (facts.unitRates.length) {
+    const rates = facts.unitRates.map((r) => (r.label ? `${r.label} ${p(r.pence)}` : p(r.pence))).join(', ');
+    out.push(`- Unit rate${facts.unitRates.length > 1 ? 's' : ''}: ${rates} per kWh`);
+  }
+  if (facts.standingChargePence !== undefined) out.push(`- Standing charge: ${p(facts.standingChargePence)} a day`);
+
+  if (facts.outOfContract) {
+    out.push('- Contract: out of contract (deemed or variable rates)');
+  } else if (facts.contractEnd) {
+    out.push(`- Contract ends: ${facts.contractEnd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`);
+  }
+
+  // Tax flags are the ones worth taking up with the supplier; contract position is above.
+  const raise = findings.filter((f) => (f.id === 'vat' || f.id === 'ccl') && (f.tone === 'flag' || f.tone === 'check'));
+  if (raise.length) {
+    out.push('', 'It also flagged:', ...raise.map((f) => `- ${f.title}`));
+  }
+
+  out.push('', raise.length || facts.outOfContract ? "I'd like help sorting this out." : "I'd like a comparison.");
+  return out.join('\n');
 }
 
 export function saveHandoff(handoff: Handoff) {
