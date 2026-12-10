@@ -164,13 +164,15 @@ const structuredData = {
   <section class="relative overflow-hidden bg-navy">
     <!-- Astro generates AVIF/WebP at each width at build time, with a JPEG fallback (it
          defaults to PNG, far heavier for photos); widths stop at the original's 1342px
-         since images can't be scaled up. -->
+         since images can't be scaled up. quality={35}: it sits under a 75% navy overlay, so
+         compression artefacts don't show (same setting as PageHero.astro). -->
     <Picture
       src={homeHero}
       formats={['avif', 'webp']}
       fallbackFormat="jpg"
       widths={[640, 960, 1342]}
       sizes="100vw"
+      quality={35}
       alt="Installer's gloved hands fitting solar panels on a rooftop"
       class="absolute inset-0 h-full w-full object-cover"
       loading="eager"
