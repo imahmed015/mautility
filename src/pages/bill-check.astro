@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BillXray from '../components/BillXray';
+
+// Bill X-ray prototype. Kept out of the navigation and search results (noindex, and listed in
+// NOINDEX_PATHS in sitemap.xml.ts) until it's been tried on real bills. Link to it directly.
+---
+
+<Layout
+  title="Bill X-ray: check your business energy bill"
+  description="Drop in your business energy bill and see what's on it, explained line by line. It's read in your browser, so your bill never leaves your device."
+  noindex
+>
+  <section class="bg-navy">
+    <div class="container-page py-14 text-center sm:py-16">
+      <span class="eyebrow-inverse">Free bill check · Beta</span>
+      <h1 class="mx-auto mt-5 max-w-3xl text-4xl font-extrabold text-white sm:text-5xl">See what your energy bill is really telling you</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
+        Drop in a PDF bill and we'll mark it up: the wrong VAT rate, charges small businesses often don't owe, estimated readings and
+        out-of-contract rates. It all happens in your browser, so your bill is never uploaded.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-page" id="bill-xray">
+      <BillXray client:load />
+      <p class="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-ink-light">
+        General information, not advice. Bill X-ray reads what's printed on your bill and compares it with published HMRC rules
+        for VAT and the Climate Change Levy. It can misread a bill, and it doesn't know your contract terms. It never quotes prices.
+      </p>
+    </div>
+  </section>
+</Layout>

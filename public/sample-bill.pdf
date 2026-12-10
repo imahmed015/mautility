@@ -1,0 +1,81 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2323 >>
+stream
+0.04 0.12 0.27 rg 0 802 595 40 re f
+0.95 0.96 0.98 rg 40 250 515 140 re f
+q 0.9 0.9 0.9 rg BT /F2 110 Tf 0.707 0.707 -0.707 0.707 150 250 Tm (SAMPLE) Tj ET Q
+0 0 0 rg
+BT /F2 20 Tf 50 772 Td (Example Energy Co.) Tj ET
+BT /F1 9 Tf 50 752 Td (SAMPLE BILL - not a real supplier or account) Tj ET
+BT /F2 10 Tf 400 772 Td (Your electricity bill) Tj ET
+BT /F1 9 Tf 400 756 Td (Bill date: 05/11/2026) Tj ET
+BT /F1 9 Tf 400 742 Td (Account number: 00000000) Tj ET
+BT /F2 10 Tf 50 692 Td (The Corner Cafe) Tj ET
+BT /F1 9 Tf 50 678 Td (1 Sample Street) Tj ET
+BT /F1 9 Tf 50 664 Td (Anytown AB1 2CD) Tj ET
+BT /F2 11 Tf 50 612 Td (Supply details) Tj ET
+BT /F1 9 Tf 50 592 Td (Supply address: 1 Sample Street, Anytown AB1 2CD) Tj ET
+BT /F1 9 Tf 50 578 Td (MPAN: 99 9999 9999 999) Tj ET
+BT /F1 9 Tf 50 564 Td (Tariff: Out-of-contract \(deemed\) rates) Tj ET
+BT /F1 9 Tf 50 550 Td (Billing period: 01/10/2026 to 31/10/2026) Tj ET
+BT /F2 11 Tf 50 502 Td (Meter readings) Tj ET
+BT /F2 9 Tf 50 482 Td (Date) Tj ET
+BT /F2 9 Tf 180 482 Td (Reading) Tj ET
+BT /F2 9 Tf 300 482 Td (Read type) Tj ET
+BT /F1 9 Tf 50 466 Td (01/10/2026) Tj ET
+BT /F1 9 Tf 180 466 Td (45,210) Tj ET
+BT /F1 9 Tf 300 466 Td (Actual) Tj ET
+BT /F1 9 Tf 50 450 Td (31/10/2026) Tj ET
+BT /F1 9 Tf 180 450 Td (45,960) Tj ET
+BT /F1 9 Tf 300 450 Td (Estimated \(E\)) Tj ET
+BT /F1 9 Tf 50 432 Td (Units used this period: 750 kWh) Tj ET
+BT /F2 11 Tf 50 382 Td (Your charges) Tj ET
+BT /F1 9 Tf 50 360 Td (Electricity) Tj ET
+BT /F1 9 Tf 220 360 Td (750 kWh @ 28.40p/kWh) Tj ET
+BT /F1 9 Tf 480 360 Td (\243213.00) Tj ET
+BT /F1 9 Tf 50 344 Td (Standing charge) Tj ET
+BT /F1 9 Tf 220 344 Td (31 days @ 65.00p/day) Tj ET
+BT /F1 9 Tf 480 344 Td (\24320.15) Tj ET
+BT /F1 9 Tf 50 328 Td (Climate Change Levy) Tj ET
+BT /F1 9 Tf 220 328 Td (750 kWh @ 0.775p/kWh) Tj ET
+BT /F1 9 Tf 480 328 Td (\2435.81) Tj ET
+BT /F2 9 Tf 50 306 Td (Subtotal) Tj ET
+BT /F2 9 Tf 480 306 Td (\243238.96) Tj ET
+BT /F1 9 Tf 50 290 Td (VAT @ 20%) Tj ET
+BT /F1 9 Tf 480 290 Td (\24347.79) Tj ET
+BT /F2 11 Tf 50 266 Td (Total to pay) Tj ET
+BT /F2 11 Tf 480 266 Td (\243286.75) Tj ET
+BT /F1 8 Tf 50 202 Td (Estimated annual consumption is shown on your annual statement.) Tj ET
+BT /F1 8 Tf 50 188 Td (This is a sample document made for demonstration. It does not relate to any real person, business or supply.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2824
+%%EOF
