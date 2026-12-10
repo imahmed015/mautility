@@ -142,6 +142,25 @@ export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const focusFirstError = useRef(false);
   const [fromBillCheck, setFromBillCheck] = useState(false);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // When the message is pre-filled from a bill check, size the box to show all of it, however
+  // much the lines wrap on this screen. Re-fits as the visitor edits or the window resizes.
+  useEffect(() => {
+    const el = messageRef.current;
+    if (!el) return;
+    if (!fromBillCheck) {
+      el.style.height = ''; // back to the normal 4 rows, e.g. after the form is sent and cleared
+      return;
+    }
+    const fit = () => {
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [fromBillCheck, values.message]);
 
   // After a failed submit, move focus to the first invalid field. Done after render (not
   // in handleSubmit) so the error text and aria-describedby link already exist and a
@@ -526,7 +545,8 @@ export default function ContactForm() {
         <textarea
           id={fieldId('message')}
           name="message"
-          rows={fromBillCheck ? 11 : 4}
+          ref={messageRef}
+          rows={4}
           value={values.message}
           onChange={(e) => setField('message', e.target.value)}
           className="field-input resize-y"
