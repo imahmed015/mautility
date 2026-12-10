@@ -1,10 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { SERVICE_OPTIONS } from '../data/site';
-import { useTurnstile } from '../hooks/useTurnstile';
 import {
   EMAIL_REGEX,
   GENERIC_ERROR,
-  SECURITY_CHECK_PENDING,
   WEB3FORMS_ACCESS_KEY,
   WEB3FORMS_ENDPOINT,
   submitToWeb3Forms,
@@ -101,11 +99,6 @@ export default function FeedbackForm() {
     const target = el instanceof RadioNodeList ? el[0] : el;
     if (target instanceof HTMLElement) target.focus();
   }, [errors]);
-  const turnstileRef = useRef<HTMLDivElement>(null);
-  const { token: turnstileToken, reset: resetTurnstile } = useTurnstile(
-    turnstileRef,
-    import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
-  );
 
   const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -139,13 +132,6 @@ export default function FeedbackForm() {
       return;
     }
 
-    // Submitting before the spam check has finished would just be rejected by Web3Forms.
-    if (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) {
-      setStatus('error');
-      setServerMessage(SECURITY_CHECK_PENDING);
-      return;
-    }
-
     setStatus('sending');
     setServerMessage('');
 
@@ -162,10 +148,7 @@ export default function FeedbackForm() {
         credit_testimonial_as: values.credit,
         ...(creditNeedsBusiness(values.credit) && { business_name: values.businessName.trim() }),
       }),
-      'cf-turnstile-response': turnstileToken,
     });
-    // Tokens are single-use — always get a fresh one, whatever the outcome.
-    resetTurnstile();
 
     if (result.ok) {
       setStatus('success');
@@ -197,9 +180,6 @@ export default function FeedbackForm() {
         <label htmlFor={fieldId('botcheck')}>Leave this field blank</label>
         <input type="text" id={fieldId('botcheck')} name="botcheck" tabIndex={-1} autoComplete="off" />
       </div>
-
-      {/* Cloudflare Turnstile — spam protection. See ContactForm.tsx / useTurnstile.ts for wiring notes. */}
-      {import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && <div ref={turnstileRef} />}
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>

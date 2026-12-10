@@ -1,10 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { SERVICE_OPTIONS, SITE } from '../data/site';
-import { useTurnstile } from '../hooks/useTurnstile';
 import {
   EMAIL_REGEX,
   GENERIC_ERROR,
-  SECURITY_CHECK_PENDING,
   WEB3FORMS_ACCESS_KEY,
   WEB3FORMS_ENDPOINT,
   submitToWeb3Forms,
@@ -155,11 +153,6 @@ export default function ContactForm() {
     const target = el instanceof RadioNodeList ? el[0] : el;
     if (target instanceof HTMLElement) target.focus();
   }, [errors]);
-  const turnstileRef = useRef<HTMLDivElement>(null);
-  const { token: turnstileToken, reset: resetTurnstile } = useTurnstile(
-    turnstileRef,
-    import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
-  );
 
   // Pre-fill from the link that brought the visitor here: ?service=Solar (or a comma list,
   // from a service page's CTA) pre-ticks services. Runs after hydration (not in initial
@@ -209,13 +202,6 @@ export default function ContactForm() {
       return;
     }
 
-    // Submitting before the spam check has finished would just be rejected by Web3Forms.
-    if (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) {
-      setStatus('error');
-      setServerMessage(SECURITY_CHECK_PENDING);
-      return;
-    }
-
     setStatus('sending');
     setServerMessage('');
 
@@ -235,10 +221,7 @@ export default function ContactForm() {
       main_concern: values.concern,
       best_time_to_call: values.callTime,
       message: values.message || '(no message provided)',
-      'cf-turnstile-response': turnstileToken,
     });
-    // Tokens are single-use — always get a fresh one, whatever the outcome.
-    resetTurnstile();
 
     if (result.ok) {
       setSubmitted({ services: values.services });
@@ -274,11 +257,6 @@ export default function ContactForm() {
         <label htmlFor={fieldId('botcheck')}>Leave this field blank</label>
         <input type="text" id={fieldId('botcheck')} name="botcheck" tabIndex={-1} autoComplete="off" />
       </div>
-
-      {/* Cloudflare Turnstile — spam protection. Rendered explicitly by the useTurnstile
-          hook (see src/hooks/useTurnstile.ts) after hydration, not via the script's
-          auto-scan, to avoid a DOM-mutation-vs-hydration race that breaks React. */}
-      {import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && <div ref={turnstileRef} />}
 
       <div>
         <label htmlFor={fieldId('businessName')} className="field-label">

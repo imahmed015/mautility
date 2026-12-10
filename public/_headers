@@ -17,9 +17,10 @@
 #   `npm run build` runs scripts/check-csp.mjs, which fails the build and prints the
 #   exact hash to add here if any inline script isn't allowlisted (`npm run check:csp`
 #   runs it on its own). It also warns about hashes here that are no longer used.
-# - Cloudflare Turnstile (spam protection on ContactForm.tsx / FeedbackForm.tsx) needs
-#   its script, iframe and verification XHR allowlisted: script-src, frame-src and
-#   connect-src all include https://challenges.cloudflare.com.
+# - Cloudflare Turnstile was removed (December 2026): Web3Forms only accepts Turnstile
+#   tokens on its paid Pro plan, so https://challenges.cloudflare.com is no longer allowed
+#   anywhere, and there's no frame-src (frames fall back to default-src 'self'). Spam
+#   protection on the forms is the honeypot field only.
 # - Cloudflare Web Analytics (cookieless; enabled in the Pages dashboard, which injects
 #   the beacon): script-src allows https://static.cloudflareinsights.com and connect-src
 #   allows https://cloudflareinsights.com, where the beacon reports.
@@ -34,7 +35,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-NB/bDmdCHo5gX3bYjEyMPVsT9i3B9u5hMjf7uX/hI5c=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-xKBggZ2csD5Lp4tQr9izOLUTCZc1Nf4gged/rUHQ2+Y=' 'sha256-frISRX4G0JXUYFtQVGbhMxSy22cp+08FW/11kYXz3Y8=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-NB/bDmdCHo5gX3bYjEyMPVsT9i3B9u5hMjf7uX/hI5c=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-xKBggZ2csD5Lp4tQr9izOLUTCZc1Nf4gged/rUHQ2+Y=' 'sha256-frISRX4G0JXUYFtQVGbhMxSy22cp+08FW/11kYXz3Y8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'
 
 # Certificate PDFs: keep them out of search results as standalone documents (visitors can
 # still open them from the site's links). Listed explicitly rather than with a wildcard.

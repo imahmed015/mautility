@@ -33,9 +33,8 @@ cp .env.example .env
 |---|---|---|
 | `PUBLIC_WEB3FORMS_ACCESS_KEY` | https://web3forms.com — free, no backend needed. Sign up, verify your destination inbox, copy the access key. | Powers both the Contact and Feedback forms. |
 | `PUBLIC_BOOKINGS_URL` | Microsoft Bookings → your booking page → **Share** → copy the public booking link. | Used by the "Book a Free Consultation" buttons on `/contact` and the homepage's "Who we help" section, and the link in the contact form's success message. |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare dashboard → **Turnstile** → your widget → **Site key**. | Spam protection on both forms. The matching **secret** key goes in the Web3Forms dashboard (which verifies tokens server-side), never in this repo. If unset, the widget simply isn't rendered. |
 
-All variables are prefixed `PUBLIC_` because Astro only exposes `PUBLIC_`-prefixed env vars to client-side code (the React islands run in the browser). None is a secret that needs hiding server-side — the Web3Forms access key is designed to be used client-side and is domain-restrictable from the Web3Forms dashboard, and a Turnstile site key is public by design. They're baked in at **build** time, so changing one in Cloudflare needs a redeploy to take effect.
+All variables are prefixed `PUBLIC_` because Astro only exposes `PUBLIC_`-prefixed env vars to client-side code (the React islands run in the browser). None is a secret that needs hiding server-side — the Web3Forms access key is designed to be used client-side and is domain-restrictable from the Web3Forms dashboard. They're baked in at **build** time, so changing one in Cloudflare needs a redeploy to take effect.
 
 ## 3. Local development
 
@@ -71,7 +70,7 @@ npm run preview
    - **Framework preset:** Astro
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-4. Add the three environment variables (`PUBLIC_WEB3FORMS_ACCESS_KEY`, `PUBLIC_BOOKINGS_URL`, `PUBLIC_TURNSTILE_SITE_KEY`) under **Settings → Environment variables** for both Production and Preview.
+4. Add the two environment variables (`PUBLIC_WEB3FORMS_ACCESS_KEY`, `PUBLIC_BOOKINGS_URL`) under **Settings → Environment variables** for both Production and Preview.
 5. Deploy. Cloudflare will rebuild automatically on every push.
 
 **Option B — Direct upload:**
@@ -88,9 +87,9 @@ Then in Cloudflare Pages, choose **Upload assets** and upload the contents of `d
 
 - [x] Set real `PUBLIC_WEB3FORMS_ACCESS_KEY` — set in `.env` (local) and Cloudflare → Settings → Variables and secrets (Production + Preview). ⚠️ Still confirm the domain-restriction step *inside the Web3Forms dashboard itself* (Settings → restrict key to `mautilitysolutions.co.uk`) — that's a Web3Forms-side setting, not something in this repo.
 - [x] Set real `PUBLIC_BOOKINGS_URL` — set in `.env` and Cloudflare (Production + Preview); verified live on `/contact` (opens the real Microsoft Bookings page, no login required).
-- [x] Cloudflare Turnstile is implemented — wired into both [`ContactForm.tsx`](src/components/ContactForm.tsx) and [`FeedbackForm.tsx`](src/components/FeedbackForm.tsx) via [`src/hooks/useTurnstile.ts`](src/hooks/useTurnstile.ts), with matching CSP entries in `public/_headers`. Verified rendering on production (September 2026).
+- [x] Cloudflare Turnstile removed (December 2026) — Web3Forms only accepts Turnstile tokens on its paid Pro plan, so on the free plan every submission was rejected ("you are trying to use a pro feature"). The forms now rely on the `botcheck` honeypot field only, and `challenges.cloudflare.com` is out of the CSP. To bring Turnstile back, upgrade to Web3Forms Pro first. The old `PUBLIC_TURNSTILE_SITE_KEY` variable can be deleted from Cloudflare Pages and your local `.env`.
 - [x] ADR accreditation — DRO membership confirmed (Member E3593). [`AdrBadge.astro`](src/components/AdrBadge.astro) is enabled with the DRO artwork (`public/dro-badge.png`) on `/complaints`; the DRO certificate (`public/dro-cert.pdf`, `noindex` via `_headers`) and the ICO's public register entry (`COMPANY.icoRegisterUrl` in `site.ts`) are linked from `/complaints` and the Credentials strip. ICO registration renews annually (next due July 2027) — the register link stays current automatically.
-- [ ] Add a Cloudflare Redirect Rule sending `www.mautilitysolutions.co.uk` → `https://mautilitysolutions.co.uk` (301). `www` currently serves the site directly (duplicate host) — and if the Turnstile widget's hostname list or the Web3Forms domain restriction only covers the apex, forms fail on `www`. Check the widget on `https://www.mautilitysolutions.co.uk/contact/` until the redirect is in place.
+- [ ] Add a Cloudflare Redirect Rule sending `www.mautilitysolutions.co.uk` → `https://mautilitysolutions.co.uk` (301). `www` currently serves the site directly (duplicate host) — and if the Web3Forms domain restriction only covers the apex, forms fail on `www`. Check a test submission on `https://www.mautilitysolutions.co.uk/contact/` until the redirect is in place.
 - [x] Replace the placeholder phone number in [`src/data/site.ts`](src/data/site.ts) (`SITE.phone` / `SITE.phoneHref`) with the real business number — done (`07414 699195`).
 - [ ] Confirm the `admin@mautilitysolutions.co.uk` mailbox in [`src/data/site.ts`](src/data/site.ts) (used for both `email` and `complaintsEmail` — no separate complaints/hello mailbox exists yet) is actively monitored.
 - [ ] Once real, consented feedback exists via `/feedback` (opt-in checkbox ticked), manually add a Testimonials section — none is included by default, by design.
@@ -109,7 +108,6 @@ src/
                     PageHero.astro the photo hero on the service pages
   assets/images/     Page photos (licensed). Used via <Picture> from astro:assets, which
                     builds AVIF/WebP at several widths — keep originals large (1600px+)
-  hooks/             React hooks (useTurnstile.ts)
   content/guides/    Guide articles (Markdown) — see "Publishing a guide" below
   lib/guides.ts      Which guides are visible (drafts in dev only) — used by pages, footer, sitemap
   lib/web3forms.ts   Shared Web3Forms submit helper + messages for both forms
