@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE, COMPANY } from '../data/site';
 
-const lastUpdated = 'December 2026';
+const lastUpdated = '10 December 2026';
 ---
 
 <Layout
@@ -40,7 +40,7 @@ const lastUpdated = 'December 2026';
 
         <div>
           <h2 class="text-xl font-extrabold text-navy sm:text-2xl">2. What data we collect</h2>
-          <p class="mt-3">We only collect data that you provide to us directly, primarily through our contact and feedback forms. This may include:</p>
+          <p class="mt-3">Most of the data we hold is data you provide to us directly, primarily through our contact and feedback forms. This may include:</p>
           <ul class="mt-3 list-disc space-y-1.5 pl-5">
             <li>Name</li>
             <li>Email address</li>
@@ -52,7 +52,7 @@ const lastUpdated = 'December 2026';
             <li>Details of your enquiry or feedback you choose to share</li>
           </ul>
           <p class="mt-3">
-            When you use one of our forms, our spam protection (Cloudflare Turnstile — see section 4) also processes
+            When you use one of our forms, our spam protection (Cloudflare Turnstile — see section 5) also processes
             limited technical information from your browser and device, such as your IP address.
           </p>
           <p class="mt-3">
@@ -62,7 +62,20 @@ const lastUpdated = 'December 2026';
         </div>
 
         <div>
-          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">3. How we use your data</h2>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">3. Data we receive from others</h2>
+          <p class="mt-3">
+            If you're a client and you've signed a Letter of Authority (LOA), we receive information about you and
+            your supplies from your current energy and water suppliers. This may include your contract dates, rates,
+            meter details and how much energy or water you use. We only ask for what we need to compare options and
+            manage your contracts on your behalf.
+          </p>
+          <p class="mt-3">
+            We may also check public sources, such as Companies House, to confirm details about your business.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">4. How we use your data</h2>
           <p class="mt-3">We use the data you provide to:</p>
           <ul class="mt-3 list-disc space-y-1.5 pl-5">
             <li>Respond to your enquiry and arrange a consultation</li>
@@ -93,14 +106,16 @@ const lastUpdated = 'December 2026';
         </div>
 
         <div>
-          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">4. Who we share data with</h2>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">5. Who we share data with</h2>
           <p class="mt-3">We only share personal data where necessary, and never sell it. Third parties we may share data with include:</p>
           <ul class="mt-3 list-disc space-y-1.5 pl-5">
             <li><strong class="text-navy">Form processing service (Web3Forms)</strong> — used to route enquiry and feedback form submissions to us.</li>
             <li><strong class="text-navy">Microsoft 365</strong> — used for email and appointment booking via Microsoft Bookings.</li>
-            <li><strong class="text-navy">Cloudflare</strong> — our website hosting and content delivery provider. We also use Cloudflare Web Analytics to count visits and measure how quickly our pages load (see section 5).</li>
+            <li><strong class="text-navy">Cloudflare</strong> — our website hosting and content delivery provider. We also use Cloudflare Web Analytics to count visits and measure how quickly our pages load (see section 6).</li>
             <li><strong class="text-navy">Cloudflare Turnstile</strong> — spam protection on our contact and feedback forms. It checks that a real person, not an automated bot, is submitting the form, using technical information from your browser and device such as your IP address.</li>
             <li><strong class="text-navy">Energy, water and solar suppliers</strong> — only where you have authorised us to act on your behalf (e.g. via a Letter of Authority), and only to the extent needed to obtain comparisons or process a switch.</li>
+            <li><strong class="text-navy">Tradespeople and contractors</strong> — where you ask us to arrange Fixtures work, we share only what they need for that job, such as your contact details, the site address and a description of the work.</li>
+            <li><strong class="text-navy">Solar installers and finance providers</strong> — where you ask us to obtain solar quotes or arrange an installation or finance, we share only what they need for that job.</li>
           </ul>
           <p class="mt-3">We do not share your data with third parties for their own marketing purposes.</p>
           <p class="mt-3">
@@ -111,7 +126,7 @@ const lastUpdated = 'December 2026';
         </div>
 
         <div>
-          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">5. Cookies and external resources</h2>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">6. Cookies and external resources</h2>
           <p class="mt-3">
             Our website keeps things simple: we do not use cookies for analytics or advertising, and we do not track
             you across other websites. Everything on our pages — including fonts — is served from our own website,
@@ -125,13 +140,13 @@ const lastUpdated = 'December 2026';
             </li>
             <li>
               <strong class="text-navy">Cloudflare Turnstile</strong> — on our contact and feedback pages only, to
-              protect the forms from spam (see section 4).
+              protect the forms from spam (see section 5).
             </li>
           </ul>
         </div>
 
         <div>
-          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">6. Data retention</h2>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">7. Data retention</h2>
           <p class="mt-3">We keep personal data only for as long as we need it:</p>
           <ul class="mt-3 list-disc space-y-1.5 pl-5">
             <li>
@@ -152,7 +167,7 @@ const lastUpdated = 'December 2026';
         </div>
 
         <div>
-          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">7. Your rights</h2>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">8. Your rights</h2>
           <p class="mt-3">Under UK GDPR, you have the right to:</p>
           <ul class="mt-3 list-disc space-y-1.5 pl-5">
             <li>Access the personal data we hold about you</li>
@@ -169,18 +184,33 @@ const lastUpdated = 'December 2026';
         </div>
 
         <div>
-          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">8. Complaints</h2>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">9. Data protection complaints</h2>
           <p class="mt-3">
-            If you're unhappy with how we've handled your data, please contact us first via our{' '}
-            <a href="/complaints/" class="font-semibold text-amber-ink hover:underline">Complaints Procedure</a> page
-            so we can try to put things right. You also have the right to lodge a complaint with the UK's
-            supervisory authority, the Information Commissioner's Office (ICO), at{' '}
+            If you're unhappy with how we've handled your personal data, please tell us so we can try to put things
+            right. Email us at{' '}
+            <a href={`mailto:${SITE.email}`} class="font-semibold text-amber-ink hover:underline">{SITE.email}</a>{' '}
+            with details of your concern. You can also use any of the routes on our{' '}
+            <a href="/complaints/" class="font-semibold text-amber-ink hover:underline">Complaints Procedure</a> page.
+          </p>
+          <p class="mt-3">When we receive a data protection complaint, we will:</p>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5">
+            <li>
+              acknowledge it within 30 days — in practice, within 5 working days, in line with our Complaints
+              Procedure
+            </li>
+            <li>investigate it without undue delay</li>
+            <li>keep you informed of our progress</li>
+            <li>tell you the outcome</li>
+          </ul>
+          <p class="mt-3">
+            You also have the right to complain to the UK's supervisory authority, the Information Commissioner's
+            Office (ICO), at{' '}
             <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-ink hover:underline">ico.org.uk</a>.
           </p>
         </div>
 
         <div>
-          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">9. Contact us</h2>
+          <h2 class="text-xl font-extrabold text-navy sm:text-2xl">10. Contact us</h2>
           <p class="mt-3">
             {COMPANY.legalName} (trading as {SITE.name})<br />
             Registered office: {COMPANY.registeredOffice}<br />
