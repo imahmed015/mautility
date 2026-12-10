@@ -19,7 +19,7 @@ const pageTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Social share card (1200x630) shown when a page is linked on WhatsApp, LinkedIn, etc.
 const ogImageURL = new URL('/og-image.jpg', Astro.site);
-const ogImageAlt = `${SITE.name} — independent, whole-of-market brokerage for energy, water, solar and trades`;
+const ogImageAlt = `${SITE.name} — independent business brokerage for energy, water, solar and trades`;
 ---
 
 <!doctype html>

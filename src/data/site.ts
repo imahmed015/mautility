@@ -9,7 +9,7 @@ export const SITE = {
   phone: '07414 699195',
   phoneHref: 'tel:+447414699195',
   tagline:
-    'Independent whole-of-market UK business brokerage for energy, water, solar and trades — for SMEs, sole traders, landlords and multi-site businesses.',
+    'Independent UK business brokerage for energy, water, solar and trades, comparing a wide panel of suppliers — for SMEs, sole traders, landlords and multi-site businesses.',
 };
 
 // Statutory company details. UK law requires a limited company's website to show its
@@ -35,7 +35,6 @@ export const COMPANY = {
 // drift apart. Keep them true and verifiable — they're trust claims.
 export const STATS = {
   accountsManaged: '300+',
-  marketCoverage: '100%',
   experience: '1+ year',
 };
 

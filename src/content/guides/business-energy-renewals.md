@@ -43,6 +43,6 @@ There's no cooling-off period once you've agreed a business energy contract, eve
 
 ## How we can help
 
-With your permission (a Letter of Authority — see [what an LOA lets us do](/guides/letter-of-authority/)), we get your contract details directly from your supplier, compare the whole market, and keep track of your renewal date so it doesn't catch you out again.
+With your permission (a Letter of Authority — see [what an LOA lets us do](/guides/letter-of-authority/)), we get your contract details directly from your supplier, compare a wide range of suppliers, and keep track of your renewal date so it doesn't catch you out again.
 
 We don't quote prices before we've seen your details, and there's no obligation to switch. [Book a free consultation](/contact/?service=Electricity,Gas).
