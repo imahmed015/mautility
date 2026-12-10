@@ -7,6 +7,7 @@ import {
   WEB3FORMS_ENDPOINT,
   submitToWeb3Forms,
 } from '../lib/web3forms';
+import { takeHandoff } from '../lib/billXrayHandoff';
 
 // Business-only enquiry form: every enquiry is from a business (sole traders, SMEs,
 // landlords/property businesses and multi-site businesses), so there's no customer-type
@@ -140,6 +141,7 @@ export default function ContactForm() {
   const bookingsUrl = import.meta.env.PUBLIC_BOOKINGS_URL;
   const formRef = useRef<HTMLFormElement>(null);
   const focusFirstError = useRef(false);
+  const [fromBillCheck, setFromBillCheck] = useState(false);
 
   // After a failed submit, move focus to the first invalid field. Done after render (not
   // in handleSubmit) so the error text and aria-describedby link already exist and a
@@ -165,6 +167,21 @@ export default function ContactForm() {
     const services = SERVICE_OPTIONS.filter((option) => wanted.includes(option.toLowerCase()));
     if (services.length) {
       setValues((prev) => ({ ...prev, services }));
+    }
+
+    // Arriving from Bill X-ray's "Send us these notes": pre-fill the message (and concern and
+    // contract end, if known) with what the check found. It's all editable and nothing is sent
+    // until the visitor submits. See lib/billXrayHandoff.ts.
+    const handoff = params.get('from') === 'bill-check' ? takeHandoff() : undefined;
+    if (handoff) {
+      setValues((prev) => ({
+        ...prev,
+        services: prev.services.length ? prev.services : SERVICE_OPTIONS.filter((o) => handoff.services.includes(o)),
+        concern: handoff.concern && CONCERN_OPTIONS.includes(handoff.concern) ? handoff.concern : prev.concern,
+        contractEnd: handoff.contractEnd ?? prev.contractEnd,
+        message: handoff.message,
+      }));
+      setFromBillCheck(true);
     }
   }, []);
 
@@ -227,6 +244,7 @@ export default function ContactForm() {
       setSubmitted({ services: values.services });
       setStatus('success');
       setValues(INITIAL_STATE);
+      setFromBillCheck(false);
       setErrors({});
     } else {
       setStatus('error');
@@ -508,11 +526,16 @@ export default function ContactForm() {
         <textarea
           id={fieldId('message')}
           name="message"
-          rows={4}
+          rows={fromBillCheck ? 7 : 4}
           value={values.message}
           onChange={(e) => setField('message', e.target.value)}
           className="field-input resize-y"
         />
+        {fromBillCheck && (
+          <p className="mt-1.5 text-xs leading-relaxed text-ink-light">
+            We've added the notes from your bill check. Edit or delete anything you like: nothing is sent until you press Send.
+          </p>
+        )}
       </div>
 
       <div>

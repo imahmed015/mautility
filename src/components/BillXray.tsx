@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type DragEvent, type ReactNod
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { analyseBill, type BillReport, type Finding, type Tone } from '../lib/billXray';
 import { extractBoxes, MAX_PAGES } from '../lib/billXrayPdf';
+import { handoffFrom, saveHandoff } from '../lib/billXrayHandoff';
 
 // Bill X-ray: the visitor drops in a PDF energy bill and gets it back with notes drawn on it.
 //
@@ -242,7 +243,7 @@ export default function BillXray() {
           ) : (
             <Unreadable />
           )}
-          <NextSteps onReset={reset} />
+          <NextSteps report={state.report} onReset={reset} />
         </div>
       )}
     </div>
@@ -377,11 +378,21 @@ function Results({
                   <p className="text-xs font-bold uppercase tracking-wide text-ink-light">{TONE[f.tone].label}</p>
                   <h3 className="mt-0.5 text-base font-bold text-navy">{f.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-ink">{f.body}</p>
-                  {f.link && (
-                    <a href={f.link.href} className="mt-2 inline-block text-sm font-semibold text-amber-ink underline hover:text-navy">
-                      {f.link.label}
-                    </a>
-                  )}
+                  {f.link &&
+                    (f.link.href.startsWith('/contact/') ? (
+                      // Same as "Send us these notes": carries the check's notes to the form.
+                      <a
+                        href={contactHref(report)}
+                        onClick={() => saveHandoff(handoffFrom(report))}
+                        className="mt-2 inline-block text-sm font-semibold text-amber-ink underline hover:text-navy"
+                      >
+                        {f.link.label}
+                      </a>
+                    ) : (
+                      <a href={f.link.href} className="mt-2 inline-block text-sm font-semibold text-amber-ink underline hover:text-navy">
+                        {f.link.label}
+                      </a>
+                    ))}
                 </div>
               </div>
             </li>
@@ -459,29 +470,58 @@ function Unreadable() {
   );
 }
 
-function NextSteps({ onReset }: { onReset: () => void }) {
+/** Contact form link that carries the check's notes over (see lib/billXrayHandoff.ts). */
+function contactHref(report: BillReport) {
+  return `/contact/?service=${handoffFrom(report).services.join(',')}&from=bill-check`;
+}
+
+// The follow-up offer depends on what the check found: help with specific problems when
+// something was flagged, a no-pressure comparison when nothing was, and a person to read it
+// with them when the bill couldn't be read at all.
+function NextSteps({ report, onReset }: { report: BillReport; onReset: () => void }) {
+  const worth = report.findings.filter((f) => f.tone === 'flag' || f.tone === 'check').length;
+  const sendNotes = () => saveHandoff(handoffFrom(report));
+  const variant = !report.readable ? 'unreadable' : worth ? 'flagged' : 'clear';
+
+  const copy = {
+    flagged: {
+      heading: worth === 1 ? 'Want us to sort this out?' : 'Want us to sort these out?',
+      body: "Send us these notes and we'll look into them for you: we'll check them with your supplier and, if a new contract makes sense, compare a wide panel of suppliers. It's free and there's no obligation.",
+      primary: 'Send us these notes',
+    },
+    clear: {
+      heading: 'Your bill looks in order',
+      body: "Nothing here needs urgent action. What this check can't tell you is whether your rates are competitive. We can compare them against a wide panel of suppliers, free and with no obligation.",
+      primary: 'Ask us to compare',
+    },
+    unreadable: {
+      heading: "We'll read it with you",
+      body: "In a free consultation we'll go through your bill line by line, check your contract and compare a wide panel of suppliers. Have the bill to hand.",
+      primary: 'Send us an enquiry',
+    },
+  }[variant];
+
   return (
     <div className="mt-10 rounded-2xl bg-navy p-6 text-white sm:p-8">
-      <h2 className="text-2xl font-extrabold text-white">Want a person to look at it properly?</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">
-        This check is automatic and only knows what's printed on the bill. In a free consultation we'll go through it with you, check your contract,
-        and compare it against a wide panel of suppliers. Have the bill to hand.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        {bookingsUrl ? (
-          <a href={bookingsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            Book a free consultation
-          </a>
-        ) : (
-          <a href="/contact/?service=Electricity,Gas" className="btn-primary">
-            Book a free consultation
+      <h2 className="text-2xl font-extrabold text-white">{copy.heading}</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{copy.body}</p>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <a href={contactHref(report)} onClick={variant === 'unreadable' ? undefined : sendNotes} className="btn-primary">
+          {copy.primary}
+        </a>
+        {bookingsUrl && (
+          <a href={bookingsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light">
+            Book a call instead
           </a>
         )}
-        <button type="button" onClick={onReset} className="btn-outline-light">
+        <button type="button" onClick={onReset} className="ml-1 text-sm font-semibold text-white/80 underline hover:text-white">
           Check another bill
         </button>
       </div>
-      <p className="mt-4 text-xs text-white/60">Your bill hasn't been sent to us. Close or refresh this page and it's gone.</p>
+      <p className="mt-4 text-xs text-white/60">
+        Your bill hasn't been sent to us.
+        {variant !== 'unreadable' && " If you choose to send your notes, you'll see exactly what's included and can edit it before anything is sent."}
+      </p>
     </div>
   );
 }

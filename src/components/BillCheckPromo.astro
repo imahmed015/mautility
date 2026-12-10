@@ -1,0 +1,27 @@
+---
+// Promo card linking to the Bill X-ray (/bill-check/). Used on the homepage and the
+// Utilities page. Keep claims in line with what the tool really does: it explains and
+// flags, it never quotes, and the bill is read in the browser.
+import Icon from './Icon.astro';
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'Not sure if you’re overpaying? Check your bill in under a minute.' } = Astro.props;
+---
+
+<div class="card flex flex-col gap-6 sm:flex-row sm:items-center">
+  <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber-dark">
+    <Icon name="document" class="h-7 w-7" />
+  </span>
+  <div class="flex-1">
+    <span class="eyebrow">Free bill check</span>
+    <h2 class="mt-3 text-2xl font-extrabold text-navy">{heading}</h2>
+    <p class="mt-2 text-sm leading-relaxed text-ink-light">
+      Drop in a PDF of your business electricity or gas bill and we’ll mark it up: the wrong VAT rate, charges small users often
+      don’t owe, estimated readings and out-of-contract rates. Your bill is read in your browser and never uploaded.
+    </p>
+  </div>
+  <a href="/bill-check/" class="btn-primary shrink-0 px-7 py-3">Check my bill</a>
+</div>
