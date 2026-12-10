@@ -58,10 +58,10 @@ const ogImageAlt = `${SITE.name} — independent business brokerage for energy, 
     <meta name="theme-color" content="#0A1F44" />
 
     <!-- Preload the Latin subset of the self-hosted Inter font (the one every page uses) so
-         text renders in the right font sooner. External resources: the Cloudflare Web
-         Analytics beacon (injected on every page by Cloudflare Pages, not by this code) and
-         Cloudflare Turnstile (contact and feedback pages only). Both are allowed in the CSP
-         in public/_headers and disclosed in the privacy policy — update both if this changes. -->
+         text renders in the right font sooner. The only external script is the Cloudflare
+         Web Analytics beacon (injected on every page by Cloudflare Pages, not by this code).
+         It's allowed in the CSP in public/_headers and disclosed in the privacy policy —
+         update both if this changes. -->
     <link rel="preload" href={interLatinWoff2} as="font" type="font/woff2" crossorigin />
 
 
