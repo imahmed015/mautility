@@ -8,7 +8,7 @@ import { getGuides } from '../lib/guides';
 const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
 
 // Pages that are marked noindex (see their <Layout noindex>), so they don't belong here.
-const NOINDEX_PATHS = ['/feedback/'];
+const NOINDEX_PATHS = ['/feedback/', '/bill-check/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const guides = await getGuides();
