@@ -143,7 +143,7 @@ Colours, font and spacing scale live in [`tailwind.config.mjs`](tailwind.config.
 
 ## 9. Compliance notes baked into the build
 
-- No page uses "Get a Free Quote" (or any "quote") language, reflecting the LOA-first business model. Page CTAs say **"Book a Free Consultation"**; the navbar uses the shorter **"Get in Touch"** and the 404 page **"Contact us"**.
+- No instant or online quotes: nothing on the site offers or implies an automated price, and no CTA says "Get a Free Quote", reflecting the LOA-first business model. Talking about the real quotes we get from suppliers or contractors after a Letter of Authority is fine. Page CTAs say **"Book a Free Consultation"**; the navbar uses the shorter **"Get in Touch"** and the 404 page **"Contact us"**.
 - No testimonials/reviews are fabricated anywhere. The only path to a testimonial is a visitor explicitly ticking the opt-in box on `/feedback`.
 - The founder is never named — all copy uses "our founder" or first person.
 - The site serves businesses only (SMEs, sole traders, landlords/property businesses, multi-site businesses) — no household/residential services, and the contact form has no customer-type field.

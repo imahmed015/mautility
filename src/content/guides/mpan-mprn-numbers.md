@@ -13,7 +13,7 @@ That means they stay with the building. If you switch supplier, the numbers don'
 
 ## Where to find your MPAN
 
-Look on your electricity bill for a box marked "Supply number" or a grid beginning with an "S". The full MPAN has two rows. The bottom row, up to 13 digits, is the part suppliers need to identify your supply.
+Look on your electricity bill for a box marked "Supply number" or a grid beginning with an "S". The full MPAN has two rows. The bottom row, 13 digits, is the part suppliers need to identify your supply.
 
 Your MPAN isn't printed on the meter itself, so the bill is the easiest place to find it.
 
