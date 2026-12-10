@@ -37,19 +37,19 @@ const audiences: { title: string; description: string; icon: IconName }[] = [
 const services: { name: string; href: string; description: string; icon: IconName }[] = [
   {
     name: 'Solar',
-    href: '/solar',
+    href: '/solar/',
     description: 'Installation, financing and battery storage guidance to lower bills and protect against rising prices.',
     icon: 'sun',
   },
   {
     name: 'Utilities',
-    href: '/utilities',
-    description: 'Business electricity, gas and water — whole-of-market comparisons with ongoing contract management.',
+    href: '/utilities/',
+    description: 'Business electricity, gas and water — comparisons across a wide panel of suppliers, with ongoing contract management.',
     icon: 'bolt',
   },
   {
     name: 'Fixtures',
-    href: '/fixtures',
+    href: '/fixtures/',
     description: 'Vetted trades and contractors for fit-outs, renovations, repairs and compliance work — one point of contact.',
     icon: 'wrench',
   },
@@ -62,17 +62,17 @@ const steps = [
   },
   {
     title: 'We Get to Work',
-    description: 'With your Letter of Authority, we compare the whole market and negotiate on your behalf.',
+    description: 'With your Letter of Authority, we compare a wide range of suppliers and negotiate on your behalf.',
   },
   {
-    title: 'You Save',
-    description: 'We present clear options, handle the switch, and stay on hand for ongoing support.',
+    title: 'You Decide',
+    description: 'We explain your options in plain English. You choose whether to switch, and we handle it if you do.',
   },
 ];
 
 const trustPoints: { title: string; description: string; icon: IconName }[] = [
   {
-    title: 'Whole-of-market comparison',
+    title: 'A wide panel of suppliers',
     description: 'We are not tied to any single supplier, so recommendations are based on what suits you — not a target.',
     icon: 'compare',
   },
@@ -97,7 +97,7 @@ const faqs = [
   {
     question: 'Why can\'t you just give me a quote online?',
     answer:
-      "Because it wouldn't be accurate or honest. Energy, water and solar pricing depends on your usage, location, contract terms and supplier appetite on the day — a generic online number is essentially a guess. We start with a short call and a Letter of Authority (LOA), which lets us pull your real contract details and get genuine, comparable pricing from the whole market.",
+      "Because it wouldn't be accurate or honest. Energy, water and solar pricing depends on your usage, location, contract terms and supplier appetite on the day — a generic online number is essentially a guess. We start with a short call and a Letter of Authority (LOA), which lets us pull your real contract details and get genuine, comparable pricing from a wide panel of suppliers.",
   },
   {
     question: 'What is a Letter of Authority (LOA)?',
@@ -154,8 +154,8 @@ const structuredData = {
 ---
 
 <Layout
-  title="Independent UK Business Energy, Water, Solar & Trades Brokerage"
-  description="MA Utility Solutions is an independent, whole-of-market UK brokerage helping businesses — SMEs, sole traders, landlords and multi-site businesses — secure better deals on energy, water, solar and trusted trades. Book a free consultation."
+  title="Business Energy, Water & Solar Broker UK"
+  description="Independent UK brokerage for business energy, water, solar and trades: SMEs, sole traders, landlords and multi-site businesses. Book a free consultation."
 >
   <!-- JSON-LD is a data block, not executable script, so the CSP's script-src doesn't apply. -->
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -164,13 +164,15 @@ const structuredData = {
   <section class="relative overflow-hidden bg-navy">
     <!-- Astro generates AVIF/WebP at each width at build time, with a JPEG fallback (it
          defaults to PNG, far heavier for photos); widths stop at the original's 1342px
-         since images can't be scaled up. -->
+         since images can't be scaled up. quality={35}: it sits under a 75% navy overlay, so
+         compression artefacts don't show (same setting as PageHero.astro). -->
     <Picture
       src={homeHero}
       formats={['avif', 'webp']}
       fallbackFormat="jpg"
       widths={[640, 960, 1342]}
       sizes="100vw"
+      quality={35}
       alt="Installer's gloved hands fitting solar panels on a rooftop"
       class="absolute inset-0 h-full w-full object-cover"
       loading="eager"
@@ -185,33 +187,25 @@ const structuredData = {
     </div>
     <div class="container-page relative grid gap-12 py-20 sm:py-24 lg:grid-cols-2 lg:items-center lg:py-28">
       <div>
-        <span class="eyebrow-inverse">For UK businesses &middot; Independent &amp; whole-of-market</span>
+        <span class="eyebrow-inverse">For UK businesses &middot; Independent brokerage</span>
         <h1 class="mt-5 text-4xl font-extrabold leading-tight text-white sm:text-5xl">
           Smarter business deals on energy, water, solar and trades — without the sales pitch.
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-          We compare the whole market on your business's behalf and manage the switch end-to-end. No instant quotes,
+          We compare a wide panel of suppliers on your business's behalf and manage the switch end-to-end. No instant quotes,
           no auto-renewal traps — just a proper conversation and a plan that works for your business.
         </p>
         <div class="mt-9 flex flex-wrap gap-4">
-          <a href="/contact" class="btn-primary px-8 py-3.5 text-base">Book a Free Consultation</a>
-          <a href="/about" class="btn-outline-light">Learn about us</a>
+          <a href="/contact/" class="btn-primary px-8 py-3.5 text-base">Book a Free Consultation</a>
+          <a href="/about/" class="btn-outline-light">Learn about us</a>
         </div>
       </div>
 
       <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur">
-        <dl class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-2">
+        <dl class="grid grid-cols-2 gap-6">
           <div>
             <dt class="text-sm font-medium text-white/60">Accounts managed</dt>
             <dd class="mt-1 text-3xl font-extrabold text-amber">{STATS.accountsManaged}</dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-white/60">Market coverage</dt>
-            <dd class="mt-1 text-3xl font-extrabold text-amber">{STATS.marketCoverage}</dd>
-          </div>
-          <div>
-            <dt class="text-sm font-medium text-white/60">Services</dt>
-            <dd class="mt-1 text-3xl font-extrabold text-amber">4</dd>
           </div>
           <div>
             <dt class="text-sm font-medium text-white/60">Obligation to switch</dt>
@@ -253,12 +247,12 @@ const structuredData = {
               <a href={bookingsUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
                 Book a Free Consultation
               </a>
-              <a href="/contact" class="text-sm font-semibold text-navy underline hover:text-amber-ink">
+              <a href="/contact/" class="text-sm font-semibold text-navy underline hover:text-amber-ink">
                 or send us an enquiry
               </a>
             </>
           ) : (
-            <a href="/contact" class="btn-primary">Book a Free Consultation</a>
+            <a href="/contact/" class="btn-primary">Book a Free Consultation</a>
           )
         }
       </div>

@@ -18,16 +18,23 @@
     @apply font-bold text-navy tracking-tight;
   }
 
-  /* Consistent, visible focus states for keyboard users (accessibility). */
+  /* Consistent, visible focus states for keyboard users (accessibility). Focus indicators
+     need 3:1 contrast against what's around them (WCAG 1.4.11): navy on light backgrounds
+     (~16:1 on white; amber there is only ~2.1:1), and bright amber on navy sections —
+     heroes, CTA banners and the footer all use .bg-navy (~8:1). */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid #f59e0b;
+    outline: 2px solid #0a1f44;
     outline-offset: 2px;
     border-radius: 2px;
+  }
+
+  .bg-navy :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: #f59e0b;
   }
 
   ::selection {
@@ -127,7 +134,7 @@
 
   .field-input {
     @apply block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink
-      placeholder:text-ink-light/70 focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/40;
+      placeholder:text-ink-light/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/25;
   }
 
   .field-input-error {

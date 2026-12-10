@@ -1,6 +1,8 @@
 ---
 title: 'Business energy renewal: when to start, and how to avoid out-of-contract rates'
 description: "Why a business energy contract ending can quietly cost you money, when to start looking at your renewal, and what to have ready."
+seoTitle: 'Business energy renewals: when to start'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---
@@ -43,6 +45,6 @@ There's no cooling-off period once you've agreed a business energy contract, eve
 
 ## How we can help
 
-With your permission (a Letter of Authority — see [what an LOA lets us do](/guides/letter-of-authority/)), we get your contract details directly from your supplier, compare the whole market, and keep track of your renewal date so it doesn't catch you out again.
+With your permission (a Letter of Authority — see [what an LOA lets us do](/guides/letter-of-authority/)), we get your contract details directly from your supplier, compare a wide range of suppliers, and keep track of your renewal date so it doesn't catch you out again.
 
 We don't quote prices before we've seen your details, and there's no obligation to switch. [Book a free consultation](/contact/?service=Electricity,Gas).

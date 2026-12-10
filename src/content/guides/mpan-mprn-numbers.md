@@ -1,6 +1,8 @@
 ---
 title: 'MPAN and MPRN: what they are and where to find them'
 description: 'Your electricity and gas supply numbers explained: what they are, where to find them on your bill, and how to get them if you have no bill.'
+seoTitle: 'MPAN and MPRN numbers explained'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---
@@ -13,7 +15,7 @@ That means they stay with the building. If you switch supplier, the numbers don'
 
 ## Where to find your MPAN
 
-Look on your electricity bill for a box marked "Supply number" or a grid beginning with an "S". The full MPAN has two rows. The bottom row, up to 13 digits, is the part suppliers need to identify your supply.
+Look on your electricity bill for a box marked "Supply number" or a grid beginning with an "S". The full MPAN has two rows. The bottom row, 13 digits, is the part suppliers need to identify your supply.
 
 Your MPAN isn't printed on the meter itself, so the bill is the easiest place to find it.
 

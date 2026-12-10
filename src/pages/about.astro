@@ -4,16 +4,22 @@ import CTABanner from '../components/CTABanner.astro';
 import Credentials from '../components/Credentials.astro';
 import { STATS } from '../data/site';
 
+// TODO: add a licensed/owned photo of the founder above "Our founder's story" (a simple
+// headshot or working shot) — a real face goes a long way on a page telling a personal
+// story. Don't use a placeholder or stock image without checking its licence. Suggested:
+// <img src="/images/founder-portrait.jpg" alt="…, founder of MA Utility Solutions"
+//   class="mb-6 w-full max-w-sm rounded-2xl object-cover shadow-card" loading="lazy" />
+// (Kept here in the frontmatter, not as an HTML comment, so it isn't published in the page.)
+
 const stats = [
   { label: 'Accounts personally managed', value: STATS.accountsManaged },
   { label: 'Hands-on industry experience', value: STATS.experience },
-  { label: 'Market coverage', value: STATS.marketCoverage },
 ];
 
 const values = [
   {
-    title: 'Whole-of-market, always',
-    description: "We are not restricted to a panel of preferred suppliers. If it's not competitive, we won't recommend it.",
+    title: 'A wide panel, compared honestly',
+    description: "We compare a wide range of suppliers and recommend what suits you, not whoever pays the most. If it's not competitive, we won't recommend it.",
   },
   {
     title: 'No instant, guessed pricing',
@@ -28,7 +34,7 @@ const values = [
 
 <Layout
   title="About Us"
-  description={`MA Utility Solutions was founded on hands-on experience managing ${STATS.accountsManaged} utility accounts. Read our founder's story and why we built an independent, whole-of-market brokerage.`}
+  description={`Founded on hands-on experience managing ${STATS.accountsManaged} business utility accounts. Read our founder's story and why we built an independent business brokerage.`}
 >
   <section class="bg-navy">
     <div class="container-page section-padding text-center">
@@ -47,18 +53,6 @@ const values = [
     <div class="container-page grid gap-12 lg:grid-cols-3">
       <div class="lg:col-span-2">
         <h2 class="text-2xl font-extrabold sm:text-3xl">Our founder's story</h2>
-        <!--
-          TODO: add a licensed/owned photo of the founder here (a simple headshot or
-          working shot) — a real face goes a long way on a page telling a personal
-          story. Do not use a placeholder or stock image without checking its license.
-          Suggested treatment once available:
-          <img
-            src="/images/founder-portrait.jpg"
-            alt="[Founder name], founder of MA Utility Solutions"
-            class="mb-6 w-full max-w-sm rounded-2xl object-cover shadow-card"
-            loading="lazy"
-          />
-        -->
         <div class="mt-6 space-y-5 text-base leading-relaxed text-ink-light">
           <p>
             Before starting this company, I spent over a year working inside a utility brokerage, personally
@@ -77,7 +71,7 @@ const values = [
             and disappearing after the switch goes through. That's not what I wanted to build.
           </p>
           <p>
-            MA Utility Solutions exists to do this properly — whole-of-market comparisons, honest advice even when
+            MA Utility Solutions exists to do this properly — comparisons across a wide panel of suppliers, honest advice even when
             that means telling someone to stay put, and ongoing management so contracts don't get forgotten again.
             We don't do instant online quotes, because a number generated without knowing your actual contract and
             usage isn't advice, it's a guess. Every client starts with a real conversation and a Letter of Authority,

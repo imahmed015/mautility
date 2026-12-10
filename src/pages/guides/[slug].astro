@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import CTABanner from '../../components/CTABanner.astro';
 import { render } from 'astro:content';
 import { getGuides } from '../../lib/guides';
-import { SITE } from '../../data/site';
+import { SITE, COMPANY } from '../../data/site';
 
 export async function getStaticPaths() {
   const guides = await getGuides();
@@ -16,19 +16,37 @@ const updated = guide.data.updated.toLocaleDateString('en-GB', { day: 'numeric',
 const pageUrl = new URL(`/guides/${guide.id}/`, Astro.site).href;
 
 // Article structured data, so search engines understand what the page is and who wrote it.
+// Publisher details are spelled out here rather than only referencing the homepage's
+// Organization @id, which search engines don't reliably resolve across pages.
+const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+const organization = {
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: COMPANY.legalName,
+  url: `${SITE.url}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
+};
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: guide.data.title,
   description: guide.data.description,
-  dateModified: guide.data.updated.toISOString().slice(0, 10),
+  image: `${SITE.url}/og-image.jpg`,
+  datePublished: isoDate(guide.data.published ?? guide.data.updated),
+  dateModified: isoDate(guide.data.updated),
   mainEntityOfPage: pageUrl,
-  author: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
-  publisher: { '@id': `${SITE.url}/#organization` },
+  author: organization,
+  publisher: organization,
 };
 ---
 
-<Layout title={guide.data.title} description={guide.data.description} noindex={guide.data.draft}>
+<Layout
+  title={guide.data.seoTitle ?? guide.data.title}
+  description={guide.data.description}
+  noindex={guide.data.draft}
+  ogType="article"
+>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
   <section class="bg-navy">

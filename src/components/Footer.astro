@@ -3,9 +3,10 @@ import { SITE, COMPANY, FOOTER_PAGES, COMPLIANCE_LINKS } from '../data/site';
 import { getGuides } from '../lib/guides';
 import Credentials from './Credentials.astro';
 
-// Same rule as the navbar: list "Guides" (before Contact) only once one is published.
+// List "Guides" (before Contact) only once one is published. The footer is the only place
+// Guides is linked — it's deliberately not in the main navbar.
 const footerPages = (await getGuides()).length
-  ? FOOTER_PAGES.flatMap((page) => (page.href === '/contact' ? [{ label: 'Guides', href: '/guides/' }, page] : [page]))
+  ? FOOTER_PAGES.flatMap((page) => (page.href === '/contact/' ? [{ label: 'Guides', href: '/guides/' }, page] : [page]))
   : FOOTER_PAGES;
 
 const year = new Date().getFullYear();
@@ -19,8 +20,8 @@ const year = new Date().getFullYear();
         <span class="font-semibold text-white">Utility Solutions</span>
       </a>
       <p class="mt-4 max-w-md text-sm leading-relaxed text-white/70">
-        An independent, whole-of-market UK brokerage helping businesses secure better deals on energy, water,
-        solar and trusted trades. No instant quotes — we do this properly, with a real
+        An independent UK brokerage that compares a wide panel of suppliers to help businesses secure better
+        deals on energy, water, solar and trusted trades. No instant quotes — we do this properly, with a real
         conversation and a Letter of Authority first.
       </p>
     </div>

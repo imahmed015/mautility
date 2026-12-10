@@ -22,6 +22,11 @@ interface Props {
 const { eyebrow, title, image, imageAlt, ctaHref, ctaLabel = 'Book a Free Consultation' } = Astro.props;
 
 const CANDIDATE_WIDTHS = [640, 960, 1280, 1920];
+
+// Heroes sit under a 75% navy overlay, so compression artefacts don't show — a low quality
+// setting roughly halves the download for the page's largest (LCP) image. The homepage
+// hero (index.astro) uses the same setting.
+const HERO_QUALITY = 35;
 const widths = [...CANDIDATE_WIDTHS.filter((w) => w < image.width), Math.min(image.width, 1920)];
 ---
 
@@ -32,6 +37,7 @@ const widths = [...CANDIDATE_WIDTHS.filter((w) => w < image.width), Math.min(ima
     fallbackFormat="jpg"
     widths={widths}
     sizes="100vw"
+    quality={HERO_QUALITY}
     alt={imageAlt}
     class="absolute inset-0 h-full w-full object-cover"
     loading="eager"

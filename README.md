@@ -133,6 +133,8 @@ Guides are Markdown files in `src/content/guides/`; the file name becomes the UR
 
 To publish, set `draft: false` (and update `updated:`), commit and push. The guide then appears on `/guides/` and in the sitemap, and a "Guides" link is added to the footer's Pages list automatically once at least one guide is published (guides are deliberately not in the main navbar).
 
+Optional frontmatter: `published:` (first publication date, used in the structured data; falls back to `updated:`) and `seoTitle:` (a shorter title for the browser tab and search results, about 60 characters including " | MA Utility Solutions" — the page heading always uses `title:`). To link a guide from a service page, add its file name to the `RelatedGuides` list on that page.
+
 Guides inform — they never quote. No prices, price ranges or savings figures.
 
 ## 8. Design tokens
@@ -143,7 +145,7 @@ Colours, font and spacing scale live in [`tailwind.config.mjs`](tailwind.config.
 
 ## 9. Compliance notes baked into the build
 
-- No page uses "Get a Free Quote" (or any "quote") language, reflecting the LOA-first business model. Page CTAs say **"Book a Free Consultation"**; the navbar uses the shorter **"Get in Touch"** and the 404 page **"Contact us"**.
+- No instant or online quotes: nothing on the site offers or implies an automated price, and no CTA says "Get a Free Quote", reflecting the LOA-first business model. Talking about the real quotes we get from suppliers or contractors after a Letter of Authority is fine. Page CTAs say **"Book a Free Consultation"**; the navbar uses the shorter **"Get in Touch"** and the 404 page **"Contact us"**.
 - No testimonials/reviews are fabricated anywhere. The only path to a testimonial is a visitor explicitly ticking the opt-in box on `/feedback`.
 - The founder is never named — all copy uses "our founder" or first person.
 - The site serves businesses only (SMEs, sole traders, landlords/property businesses, multi-site businesses) — no household/residential services, and the contact form has no customer-type field.

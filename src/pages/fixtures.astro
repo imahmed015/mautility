@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import fixturesHero from '../assets/images/fixtures-hero.jpg';
 
 // Pre-ticks this service on the contact form (see ContactForm.tsx).
-const contactHref = '/contact?service=Fixtures';
+const contactHref = '/contact/?service=Fixtures';
 import { TRADES } from '../data/site';
 
 const projectTypes = [
@@ -39,8 +39,8 @@ const managementSteps = [
 ---
 
 <Layout
-  title="Trades & Fixtures Sourcing for Business Fit-Outs and Renovations"
-  description="We source and manage vetted trades — carpenters, plumbers, electricians and more — for business fit-outs, renovations, repairs and new builds, including landlords' rental properties. Comparable quotes, one point of contact."
+  title="Trades for Business Fit-Outs & Repairs"
+  description="Vetted trades for business fit-outs, renovations, repairs and new builds, including landlords' rental properties. Comparable quotes, one point of contact."
 >
   <!-- TODO: this photo is only 384x672 (portrait), so it's upscaled 3-5x to fill the hero and
        looks soft on larger screens. Replace src/assets/images/fixtures-hero.jpg with a landscape

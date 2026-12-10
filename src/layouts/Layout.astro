@@ -12,14 +12,16 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  // Open Graph type: 'article' for guides, 'website' for everything else.
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, ogType = 'website' } = Astro.props;
 const pageTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Social share card (1200x630) shown when a page is linked on WhatsApp, LinkedIn, etc.
 const ogImageURL = new URL('/og-image.jpg', Astro.site);
-const ogImageAlt = `${SITE.name} — independent, whole-of-market brokerage for energy, water, solar and trades`;
+const ogImageAlt = `${SITE.name} — independent business brokerage for energy, water, solar and trades`;
 ---
 
 <!doctype html>
@@ -33,7 +35,7 @@ const ogImageAlt = `${SITE.name} — independent, whole-of-market brokerage for 
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph / social -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

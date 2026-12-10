@@ -1,0 +1,44 @@
+---
+// "Related guides" section for service pages: cards linking to the guides named in `slugs`,
+// in that order, styled like the cards on /guides/. Only published guides are shown (via
+// getGuides), so a draft or renamed guide never becomes a broken link — and if none of the
+// slugs exist, the whole section is left out.
+import { getGuides } from '../lib/guides';
+
+interface Props {
+  slugs: string[];
+  // Extra classes for the <section>, e.g. a background colour to alternate with its neighbours.
+  class?: string;
+}
+
+const { slugs, class: className } = Astro.props;
+const all = await getGuides();
+const guides = slugs.flatMap((slug) => all.filter((guide) => guide.id === slug));
+---
+
+{
+  guides.length > 0 && (
+    <section class:list={['section-padding', className]}>
+      <div class="container-page">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="eyebrow">Guides</span>
+          <h2 class="mt-4 text-3xl font-extrabold sm:text-4xl">Related guides</h2>
+        </div>
+        <div
+          class:list={[
+            'mt-12 grid gap-6',
+            guides.length === 1 ? 'mx-auto max-w-2xl' : 'sm:grid-cols-2 lg:grid-cols-3',
+          ]}
+        >
+          {guides.map((guide) => (
+            <a href={`/guides/${guide.id}/`} class="card group flex flex-col transition hover:shadow-card-hover">
+              <h3 class="text-lg font-bold text-navy">{guide.data.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-light">{guide.data.description}</p>
+              <span class="mt-5 text-sm font-bold text-amber-ink">Read the guide →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
