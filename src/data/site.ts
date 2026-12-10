@@ -65,6 +65,7 @@ export const FOOTER_PAGES = [
   { label: 'Solar', href: '/solar/' },
   { label: 'Utilities', href: '/utilities/' },
   { label: 'Fixtures', href: '/fixtures/' },
+  { label: 'Free bill check', href: '/bill-check/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Feedback', href: '/feedback/' },
 ];
