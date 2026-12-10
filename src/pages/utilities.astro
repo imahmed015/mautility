@@ -81,9 +81,9 @@ const brokerReasons: { title: string; description: string; icon: IconName }[] = 
         {
           utilities.map((item) => (
             <div class="card">
-              <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="text-xl font-bold text-navy">{item.title}</h2>
-                {item.audience && <span class="chip whitespace-nowrap text-xs">{item.audience}</span>}
+                {item.audience && <span class="chip text-xs">{item.audience}</span>}
               </div>
               <p class="mt-3 text-sm leading-relaxed text-ink-light">{item.description}</p>
             </div>
