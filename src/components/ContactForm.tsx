@@ -526,7 +526,7 @@ export default function ContactForm() {
         <textarea
           id={fieldId('message')}
           name="message"
-          rows={fromBillCheck ? 7 : 4}
+          rows={fromBillCheck ? 11 : 4}
           value={values.message}
           onChange={(e) => setField('message', e.target.value)}
           className="field-input resize-y"

@@ -45,6 +45,10 @@ export interface BillFacts {
   kwhPerDay?: number;
   /** True when kWh per day came from an annual figure rather than this bill's usage. */
   kwhPerDayFromAnnual?: boolean;
+  /** An annual consumption figure printed on the bill (EAC, AQ, "annual consumption"). */
+  annualKwh?: number;
+  /** Unit rates charged on this bill, e.g. day and night, in pence per kWh. */
+  unitRates: { label?: string; pence: number }[];
   vatRates: number[];
   ccl: 'charged' | 'exempt' | 'not-found';
   estimatedReads: boolean;
@@ -147,6 +151,8 @@ const fmtNum = (n: number, dp = 0) => n.toLocaleString('en-GB', { maximumFractio
 // between the number and "kWh", so it can't match).
 const KWH_QTY_RE = /(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*kwh\b/gi;
 const PENCE_RATE_RE = /\d+(?:\.\d+)?\s*p\s*(?:\/|per)\s*kwh|(?:@|at|x|×)\s*\d+(?:\.\d+)?\s*p\b/i;
+// The same, capturing the number: "28.40p/kWh" or "@ 28.40p".
+const UNIT_RATE_RE = /(\d+(?:\.\d+)?)\s*p\s*(?:\/|per)\s*kwh|(?:@|at|x|×)\s*(\d+(?:\.\d+)?)\s*p\b/i;
 
 // ---------------------------------------------------------------------------------------
 // Analysis
@@ -154,7 +160,7 @@ const PENCE_RATE_RE = /\d+(?:\.\d+)?\s*p\s*(?:\/|per)\s*kwh|(?:@|at|x|×)\s*\d+(
 export function analyseBill(boxes: TextBox[], today = new Date()): BillReport {
   const lines = groupLines(boxes);
   const all = lines.map((l) => l.text).join('\n');
-  const facts: BillFacts = { fuel: 'unknown', vatRates: [], ccl: 'not-found', estimatedReads: false, outOfContract: false };
+  const facts: BillFacts = { fuel: 'unknown', unitRates: [], vatRates: [], ccl: 'not-found', estimatedReads: false, outOfContract: false };
   const findings: Finding[] = [];
 
   if (all.replace(/\s/g, '').length < 40) {
@@ -249,8 +255,15 @@ export function analyseBill(boxes: TextBox[], today = new Date()): BillReport {
     } else if (PENCE_RATE_RE.test(line.text)) {
       summedKwh += num(qtys[0][1]);
       kwhBoxes.push(...boxesFor(line, qtys[0].index!, qtys[0].index! + qtys[0][0].length));
+      const rate = line.text.match(UNIT_RATE_RE);
+      const pence = rate ? Number(rate[1] ?? rate[2]) : NaN;
+      if (pence > 0 && pence < 500 && !facts.unitRates.some((r) => r.pence === pence)) {
+        const label = line.text.match(/\b(day|night|peak|off[\s-]?peak|evening|weekend)\b/i)?.[1].toLowerCase();
+        facts.unitRates.push({ label, pence });
+      }
     }
   }
+  facts.annualKwh = annualKwh;
   facts.kwh = totalKwh ?? (summedKwh > 0 ? summedKwh : undefined);
   if (facts.kwh && facts.periodDays) {
     facts.kwhPerDay = facts.kwh / facts.periodDays;
