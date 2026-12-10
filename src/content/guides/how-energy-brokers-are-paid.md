@@ -1,6 +1,8 @@
 ---
 title: 'How energy brokers are paid, and how to check what you pay'
 description: 'How business energy brokers earn their fees, what Ofgem rules say about showing them, and the questions to ask before you sign.'
+seoTitle: 'How energy brokers are paid'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---

@@ -3,10 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import CTABanner from '../components/CTABanner.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
 import solarHero from '../assets/images/solar-hero.jpg';
 
 // Pre-ticks this service on the contact form (see ContactForm.tsx).
-const contactHref = '/contact?service=Solar';
+const contactHref = '/contact/?service=Solar';
 
 const helpItems = [
   {
@@ -52,8 +53,8 @@ const whyItems: { title: string; description: string; icon: IconName }[] = [
 ---
 
 <Layout
-  title="Commercial Solar Installation, Financing & Battery Storage"
-  description="Independent guidance on commercial solar installation, financing options, battery storage and realistic ROI — for UK businesses, landlords and commercial premises. Book a free consultation."
+  title="Commercial Solar & Battery Storage Advice"
+  description="Independent advice on commercial solar installation, financing, battery storage and realistic payback for UK businesses and landlords. Book a consultation."
 >
   <!-- TODO: this photo shows a house roof. Replace src/assets/images/solar-hero.jpg with a
        licensed photo of a commercial installation (and update imageAlt to match). -->
@@ -123,6 +124,8 @@ const whyItems: { title: string; description: string; icon: IconName }[] = [
       </div>
     </div>
   </section>
+
+  <RelatedGuides slugs={['commercial-solar-is-it-worth-it']} class="bg-white" />
 
   <CTABanner buttonHref={contactHref} />
 </Layout>

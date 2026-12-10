@@ -1,6 +1,8 @@
 ---
 title: 'Moving business premises? How to avoid deemed energy rates'
 description: 'What happens to energy when your business moves into new premises, why deemed rates cost more, and what to do before and after you move.'
+seoTitle: 'Moving premises? Avoid deemed energy rates'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---

@@ -1,6 +1,8 @@
 ---
 title: 'Is commercial solar worth it for your business?'
 description: 'The questions that decide whether solar panels make sense for your business premises, from how you use energy to planning and selling spare power.'
+seoTitle: 'Is commercial solar worth it?'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---

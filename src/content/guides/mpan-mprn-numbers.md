@@ -1,6 +1,8 @@
 ---
 title: 'MPAN and MPRN: what they are and where to find them'
 description: 'Your electricity and gas supply numbers explained: what they are, where to find them on your bill, and how to get them if you have no bill.'
+seoTitle: 'MPAN and MPRN numbers explained'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---

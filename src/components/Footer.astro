@@ -6,7 +6,7 @@ import Credentials from './Credentials.astro';
 // List "Guides" (before Contact) only once one is published. The footer is the only place
 // Guides is linked — it's deliberately not in the main navbar.
 const footerPages = (await getGuides()).length
-  ? FOOTER_PAGES.flatMap((page) => (page.href === '/contact' ? [{ label: 'Guides', href: '/guides/' }, page] : [page]))
+  ? FOOTER_PAGES.flatMap((page) => (page.href === '/contact/' ? [{ label: 'Guides', href: '/guides/' }, page] : [page]))
   : FOOTER_PAGES;
 
 const year = new Date().getFullYear();

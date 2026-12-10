@@ -5,11 +5,12 @@ import Icon, { type IconName } from '../components/Icon.astro';
 import RenewalHelper from '../components/RenewalHelper.astro';
 import { Picture } from 'astro:assets';
 import PageHero from '../components/PageHero.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
 import utilitiesHero from '../assets/images/utilities-hero.jpg';
 import utilitiesSecondary from '../assets/images/utilities-secondary.jpg';
 
 // Pre-ticks these services on the contact form (see ContactForm.tsx).
-const contactHref = '/contact?service=Electricity,Gas,Water';
+const contactHref = '/contact/?service=Electricity,Gas,Water';
 
 // All utilities are business services; `audience` is only shown where it narrows that further.
 const utilities: {
@@ -61,8 +62,8 @@ const brokerReasons: { title: string; description: string; icon: IconName }[] = 
 ---
 
 <Layout
-  title="Business Electricity, Gas & Water Brokerage"
-  description="Business electricity, gas and water comparisons across a wide panel of suppliers, for SMEs, sole traders, landlords and multi-site businesses, with ongoing contract management. Book a free consultation."
+  title="Business Electricity, Gas & Water Broker"
+  description="Business electricity, gas and water compared across a wide panel of suppliers, with contract management for SMEs, landlords and multi-site businesses."
 >
   <PageHero
     eyebrow="Utilities"
@@ -141,6 +142,17 @@ const brokerReasons: { title: string; description: string; icon: IconName }[] = 
       </div>
     </div>
   </section>
+
+  <RelatedGuides
+    slugs={[
+      'business-energy-renewals',
+      'mpan-mprn-numbers',
+      'moving-business-premises-energy',
+      'how-energy-brokers-are-paid',
+      'business-water-switching',
+      'business-sewerage-charges',
+    ]}
+  />
 
   <CTABanner buttonHref={contactHref} />
 </Layout>

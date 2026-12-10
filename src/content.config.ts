@@ -13,7 +13,12 @@ const guides = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
   schema: z.object({
     title: z.string(),
+    // Optional shorter title for the browser tab and search results (about 60 characters
+    // including " | MA Utility Solutions"). The page heading always uses `title`.
+    seoTitle: z.string().optional(),
     description: z.string(),
+    // First published date (structured data). Falls back to `updated` if left out.
+    published: z.coerce.date().optional(),
     updated: z.coerce.date(),
     draft: z.boolean().default(true),
   }),

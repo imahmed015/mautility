@@ -1,6 +1,8 @@
 ---
 title: 'Are you overpaying sewerage charges on your business water bill?'
 description: 'How sewerage charges are worked out, and two allowances that can reduce them if your water use or drainage is different from the standard assumption.'
+seoTitle: 'Overpaying business sewerage charges?'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---

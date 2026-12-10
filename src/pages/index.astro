@@ -37,19 +37,19 @@ const audiences: { title: string; description: string; icon: IconName }[] = [
 const services: { name: string; href: string; description: string; icon: IconName }[] = [
   {
     name: 'Solar',
-    href: '/solar',
+    href: '/solar/',
     description: 'Installation, financing and battery storage guidance to lower bills and protect against rising prices.',
     icon: 'sun',
   },
   {
     name: 'Utilities',
-    href: '/utilities',
+    href: '/utilities/',
     description: 'Business electricity, gas and water — comparisons across a wide panel of suppliers, with ongoing contract management.',
     icon: 'bolt',
   },
   {
     name: 'Fixtures',
-    href: '/fixtures',
+    href: '/fixtures/',
     description: 'Vetted trades and contractors for fit-outs, renovations, repairs and compliance work — one point of contact.',
     icon: 'wrench',
   },
@@ -154,8 +154,8 @@ const structuredData = {
 ---
 
 <Layout
-  title="Independent UK Business Energy, Water, Solar & Trades Brokerage"
-  description="MA Utility Solutions is an independent UK brokerage helping businesses — SMEs, sole traders, landlords and multi-site businesses — secure better deals on energy, water, solar and trusted trades. Book a free consultation."
+  title="Business Energy, Water & Solar Broker UK"
+  description="Independent UK brokerage for business energy, water, solar and trades: SMEs, sole traders, landlords and multi-site businesses. Book a free consultation."
 >
   <!-- JSON-LD is a data block, not executable script, so the CSP's script-src doesn't apply. -->
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -194,8 +194,8 @@ const structuredData = {
           no auto-renewal traps — just a proper conversation and a plan that works for your business.
         </p>
         <div class="mt-9 flex flex-wrap gap-4">
-          <a href="/contact" class="btn-primary px-8 py-3.5 text-base">Book a Free Consultation</a>
-          <a href="/about" class="btn-outline-light">Learn about us</a>
+          <a href="/contact/" class="btn-primary px-8 py-3.5 text-base">Book a Free Consultation</a>
+          <a href="/about/" class="btn-outline-light">Learn about us</a>
         </div>
       </div>
 
@@ -245,12 +245,12 @@ const structuredData = {
               <a href={bookingsUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
                 Book a Free Consultation
               </a>
-              <a href="/contact" class="text-sm font-semibold text-navy underline hover:text-amber-ink">
+              <a href="/contact/" class="text-sm font-semibold text-navy underline hover:text-amber-ink">
                 or send us an enquiry
               </a>
             </>
           ) : (
-            <a href="/contact" class="btn-primary">Book a Free Consultation</a>
+            <a href="/contact/" class="btn-primary">Book a Free Consultation</a>
           )
         }
       </div>

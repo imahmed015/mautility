@@ -133,6 +133,8 @@ Guides are Markdown files in `src/content/guides/`; the file name becomes the UR
 
 To publish, set `draft: false` (and update `updated:`), commit and push. The guide then appears on `/guides/` and in the sitemap, and a "Guides" link is added to the footer's Pages list automatically once at least one guide is published (guides are deliberately not in the main navbar).
 
+Optional frontmatter: `published:` (first publication date, used in the structured data; falls back to `updated:`) and `seoTitle:` (a shorter title for the browser tab and search results, about 60 characters including " | MA Utility Solutions" — the page heading always uses `title:`). To link a guide from a service page, add its file name to the `RelatedGuides` list on that page.
+
 Guides inform — they never quote. No prices, price ranges or savings figures.
 
 ## 8. Design tokens

@@ -17,11 +17,19 @@ type FormState = {
   rating: string;
   feedback: string;
   consentToPublish: boolean;
+  // Only asked for (and only sent) when consentToPublish is ticked.
+  credit: string;
+  businessName: string;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
 const RATING_OPTIONS = ['Excellent', 'Good', 'Average', 'Poor'];
+
+// How a published testimonial is attributed. The two options that show the business need
+// its name, which is only asked for when one of them is chosen.
+const CREDIT_OPTIONS = ['Name and business', 'Business only', 'Anonymous'];
+const creditNeedsBusiness = (credit: string) => credit === 'Name and business' || credit === 'Business only';
 
 
 const INITIAL_STATE: FormState = {
@@ -31,10 +39,12 @@ const INITIAL_STATE: FormState = {
   rating: '',
   feedback: '',
   consentToPublish: false,
+  credit: '',
+  businessName: '',
 };
 
 // On-screen order of validated fields (matching each input's `name`) — see ContactForm.tsx.
-const FIELD_ORDER: (keyof FormState)[] = ['name', 'email', 'rating', 'feedback'];
+const FIELD_ORDER: (keyof FormState)[] = ['name', 'email', 'rating', 'feedback', 'credit', 'businessName'];
 
 function validate(values: FormState): FormErrors {
   const errors: FormErrors = {};
@@ -61,6 +71,14 @@ function validate(values: FormState): FormErrors {
     errors.feedback = 'Please provide a little more detail (at least 10 characters).';
   }
 
+  if (values.consentToPublish) {
+    if (!values.credit) {
+      errors.credit = "Please choose how you'd like to be credited.";
+    } else if (creditNeedsBusiness(values.credit) && !values.businessName.trim()) {
+      errors.businessName = 'Please enter your business name.';
+    }
+  }
+
   return errors;
 }
 
@@ -79,7 +97,9 @@ export default function FeedbackForm() {
     focusFirstError.current = false;
     const first = FIELD_ORDER.find((key) => errors[key]);
     const el = first ? formRef.current?.elements.namedItem(first) : null;
-    if (el instanceof HTMLElement) el.focus();
+    // Radio groups come back as a RadioNodeList — focus the first option.
+    const target = el instanceof RadioNodeList ? el[0] : el;
+    if (target instanceof HTMLElement) target.focus();
   }, [errors]);
   const turnstileRef = useRef<HTMLDivElement>(null);
   const { token: turnstileToken, reset: resetTurnstile } = useTurnstile(
@@ -138,6 +158,10 @@ export default function FeedbackForm() {
       rating: values.rating,
       feedback: values.feedback,
       consent_to_publish_as_testimonial: values.consentToPublish ? 'YES' : 'No',
+      ...(values.consentToPublish && {
+        credit_testimonial_as: values.credit,
+        ...(creditNeedsBusiness(values.credit) && { business_name: values.businessName.trim() }),
+      }),
       'cf-turnstile-response': turnstileToken,
     });
     // Tokens are single-use — always get a fresh one, whatever the outcome.
@@ -319,6 +343,64 @@ export default function FeedbackForm() {
           This is optional and unticked by default. Feedback is otherwise kept private and is never published
           without this explicit consent.
         </p>
+
+        {values.consentToPublish && (
+          <div className="mt-4 space-y-4 pl-7">
+            <fieldset aria-describedby={errors.credit ? fieldId('credit-error') : undefined}>
+              <legend className="field-label">
+                How would you like to be credited? <span className="text-amber-ink">*</span>
+              </legend>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {CREDIT_OPTIONS.map((option) => {
+                  const radioId = fieldId(`credit-${option}`);
+                  return (
+                    <label key={option} htmlFor={radioId} className="flex cursor-pointer items-center gap-2 text-sm text-ink">
+                      <input
+                        id={radioId}
+                        type="radio"
+                        name="credit"
+                        value={option}
+                        checked={values.credit === option}
+                        onChange={() => setField('credit', option)}
+                        className="h-4 w-4 border-slate-400 text-amber-dark"
+                      />
+                      {option}
+                    </label>
+                  );
+                })}
+              </div>
+              {errors.credit && (
+                <p id={fieldId('credit-error')} className="field-error">
+                  {errors.credit}
+                </p>
+              )}
+            </fieldset>
+
+            {creditNeedsBusiness(values.credit) && (
+              <div>
+                <label htmlFor={fieldId('businessName')} className="field-label">
+                  Business name, as you'd like it shown <span className="text-amber-ink">*</span>
+                </label>
+                <input
+                  id={fieldId('businessName')}
+                  name="businessName"
+                  type="text"
+                  autoComplete="organization"
+                  value={values.businessName}
+                  onChange={(e) => setField('businessName', e.target.value)}
+                  className={`field-input ${errors.businessName ? 'field-input-error' : ''}`}
+                  aria-invalid={!!errors.businessName}
+                  aria-describedby={errors.businessName ? fieldId('businessName-error') : undefined}
+                />
+                {errors.businessName && (
+                  <p id={fieldId('businessName-error')} className="field-error">
+                    {errors.businessName}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <div>
@@ -328,7 +410,7 @@ export default function FeedbackForm() {
         <p className="mt-3 text-xs leading-relaxed text-ink-light">
           We'll use these details to review your feedback and, only if you ticked the box above, to publish it as a
           testimonial. See our{' '}
-          <a href="/privacy" className="font-semibold text-navy underline hover:text-amber-ink">
+          <a href="/privacy/" className="font-semibold text-navy underline hover:text-amber-ink">
             Privacy Policy
           </a>{' '}
           for how we handle your data.

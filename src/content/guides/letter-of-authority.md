@@ -1,6 +1,8 @@
 ---
 title: 'What is a Letter of Authority, and what does it let us do?'
 description: 'A plain-English guide to the Letter of Authority (LOA) we ask for before comparing prices: what it allows, what it doesn’t, and how to withdraw it.'
+seoTitle: 'What is a Letter of Authority (LOA)?'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---

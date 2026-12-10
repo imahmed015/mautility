@@ -220,7 +220,7 @@ export default function ContactForm() {
     setServerMessage('');
 
     const result = await submitToWeb3Forms({
-      subject: 'New business enquiry — MA Utility Solutions website',
+      subject: `New business enquiry: ${values.businessName.trim()}`,
       from_name: values.fullName,
       business_name: values.businessName.trim(),
       full_name: values.fullName,
@@ -543,7 +543,7 @@ export default function ContactForm() {
         </button>
         <p className="mt-3 text-xs leading-relaxed text-ink-light">
           We'll use these details to respond to your enquiry. See our{' '}
-          <a href="/privacy" className="font-semibold text-navy underline hover:text-amber-ink">
+          <a href="/privacy/" className="font-semibold text-navy underline hover:text-amber-ink">
             Privacy Policy
           </a>{' '}
           for how we handle your data.

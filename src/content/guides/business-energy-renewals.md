@@ -1,6 +1,8 @@
 ---
 title: 'Business energy renewal: when to start, and how to avoid out-of-contract rates'
 description: "Why a business energy contract ending can quietly cost you money, when to start looking at your renewal, and what to have ready."
+seoTitle: 'Business energy renewals: when to start'
+published: 2026-12-08
 updated: 2026-12-08
 draft: false
 ---

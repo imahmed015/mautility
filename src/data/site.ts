@@ -47,31 +47,31 @@ export type NavItem = NavLink | NavParent;
 
 export const PRIMARY_NAV: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'About', href: '/about/' },
   {
     label: 'Services',
     children: [
-      { label: 'Solar', href: '/solar' },
-      { label: 'Utilities', href: '/utilities' },
-      { label: 'Fixtures', href: '/fixtures' },
+      { label: 'Solar', href: '/solar/' },
+      { label: 'Utilities', href: '/utilities/' },
+      { label: 'Fixtures', href: '/fixtures/' },
     ],
   },
 ];
 
 export const FOOTER_PAGES = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Solar', href: '/solar' },
-  { label: 'Utilities', href: '/utilities' },
-  { label: 'Fixtures', href: '/fixtures' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Feedback', href: '/feedback' },
+  { label: 'About', href: '/about/' },
+  { label: 'Solar', href: '/solar/' },
+  { label: 'Utilities', href: '/utilities/' },
+  { label: 'Fixtures', href: '/fixtures/' },
+  { label: 'Contact', href: '/contact/' },
+  { label: 'Feedback', href: '/feedback/' },
 ];
 
 export const COMPLIANCE_LINKS = [
-  { label: 'Complaints Procedure', href: '/complaints' },
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Complaints Procedure', href: '/complaints/' },
+  { label: 'Privacy Policy', href: '/privacy/' },
+  { label: 'Terms & Conditions', href: '/terms/' },
 ];
 
 export const TRADES = [

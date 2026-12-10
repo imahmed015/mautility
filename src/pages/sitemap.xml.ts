@@ -7,13 +7,17 @@ import { getGuides } from '../lib/guides';
 // see the note in astro.config.mjs.
 const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
 
+// Pages that are marked noindex (see their <Layout noindex>), so they don't belong here.
+const NOINDEX_PATHS = ['/feedback/'];
+
 export const GET: APIRoute = async ({ site }) => {
   const guides = await getGuides();
 
   const staticPaths = pageFiles
     .filter((file) => !file.includes('[') && !file.endsWith('/404.astro'))
     .map((file) => file.replace(/^\./, '').replace(/index\.astro$/, '').replace(/\.astro$/, '/'))
-    .filter((path) => path !== '/guides/' || guides.length > 0);
+    .filter((path) => path !== '/guides/' || guides.length > 0)
+    .filter((path) => !NOINDEX_PATHS.includes(path));
 
   const entries = [
     ...staticPaths.map((path) => ({ loc: new URL(path, site).href, lastmod: undefined as string | undefined })),
